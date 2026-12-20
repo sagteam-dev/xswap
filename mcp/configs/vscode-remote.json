@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "xswap": {
+      "type": "http",
+      "url": "https://xswap.to/mcp"
+    }
+  }
+}

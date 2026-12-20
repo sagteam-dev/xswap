@@ -1,0 +1,50 @@
+{
+  "name": "@xswap/mcp-server",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server for xswap.to: search currencies, quote and create floating-rate crypto swaps, track orders, and manage payment links.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "xswap-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "configs",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "xswap",
+    "crypto",
+    "swap",
+    "model-context-protocol"
+  ],
+  "homepage": "https://xswap.to/developers/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sagteam-dev/xswap.git",
+    "directory": "mcp"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.19.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

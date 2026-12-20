@@ -1,0 +1,929 @@
+openapi: 3.1.0
+info:
+  title: xswap.to API
+  version: "1.0.0"
+  summary: Public REST API for no-account, floating-rate crypto swaps and payment links.
+  description: |
+    JSON over HTTPS at `https://xswap.to/api/v1/`. No account and no API key are required.
+
+    xswap.to exchanges one coin or token for another at a floating market rate through an
+    exchange partner. A quote is an estimate. Creating a swap only reserves a one-time
+    deposit address; nothing moves until the user sends coins from their own wallet.
+
+    Each currency id is one coin on one network (`btc`, `usdttrc20`, `usdterc20`).
+    A plain symbol works when the coin is listed on one network only. For a symbol on
+    several networks, such as `usdt`, the API answers `ambiguous_currency`.
+
+    Rate limits apply per IP address (IPv6 per `/56` block):
+
+    | Calls | Per IP |
+    | --- | --- |
+    | Currency list and search, MCP setup | 120 per minute |
+    | Quotes and status checks | 30 per minute |
+    | New swaps | 10 per hour |
+    | New payment links | 3 per hour, 6 per day |
+
+    One payout address can get 5 new payment links per day. Quotes, status checks, new
+    swaps, and new payment links also share limits across all callers. When limited, the
+    API returns HTTP 429 with `rate_limited` and a `Retry-After` header.
+
+    Docs: https://xswap.to/developers/
+    MCP: https://xswap.to/mcp
+    Terms: https://xswap.to/terms/
+  contact:
+    name: xswap.to support
+    url: https://xswap.to/contact/
+  license:
+    name: Terms of Service
+    url: https://xswap.to/terms/
+  termsOfService: https://xswap.to/terms/
+security: []
+servers:
+  - url: https://xswap.to
+    description: Production
+tags:
+  - name: Meta
+    description: API discovery
+  - name: Currencies
+    description: Network-specific currency listings
+  - name: Swaps
+    description: Quotes, orders, and status
+  - name: Payment links
+    description: Public pay pages and private payment history
+paths:
+  /api/v1:
+    get:
+      tags: [Meta]
+      operationId: getApiRoot
+      summary: Describe the API
+      description: Returns the API name, version, docs URL, MCP URL, and endpoint list.
+      responses:
+        "200":
+          description: API metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiRoot"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+  /api/v1/currencies:
+    get:
+      tags: [Currencies]
+      operationId: listCurrencies
+      summary: List and search currencies
+      description: |
+        Returns every listing when `q` is omitted. Add `q` to search. Every word in `q`
+        must match the id, ticker, name, or network, so `usdt tron` finds USDT on TRON.
+        The list changes slowly; cache it for about an hour.
+      parameters:
+        - $ref: "#/components/parameters/CurrencyQuery"
+        - $ref: "#/components/parameters/CurrencyLimit"
+      responses:
+        "200":
+          description: Matching listings. The live catalog currently has 575 currency/network listings.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Currency responses may be cached (`public, max-age=300`).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrencyList"
+              examples:
+                usdtTron:
+                  value:
+                    total: 1
+                    currencies:
+                      - id: usdttrc20
+                        ticker: USDT
+                        name: Tether (TRC20)
+                        network: trx
+                        networkName: TRON
+                        tokenContract: TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t
+                        hasExtraId: false
+                        canSend: true
+                        canReceive: true
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "502":
+          $ref: "#/components/responses/UpstreamError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/quote:
+    get:
+      tags: [Swaps]
+      operationId: getQuote
+      summary: Get a floating-rate quote
+      description: |
+        Estimates how much `to` the user receives for sending `amount` of `from`.
+        Amounts are decimal strings. `depositFee` (in `from`) and `payoutFee` (in `to`)
+        are already taken out of `estimatedAmount`. A `maxAmount` of `null` means the
+        pair has no upper limit.
+      parameters:
+        - $ref: "#/components/parameters/FromCurrency"
+        - $ref: "#/components/parameters/ToCurrency"
+        - $ref: "#/components/parameters/Amount"
+      responses:
+        "200":
+          description: Quote with fees already counted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quote"
+        "400":
+          $ref: "#/components/responses/QuoteErrors"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "502":
+          $ref: "#/components/responses/UpstreamError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/swaps:
+    post:
+      tags: [Swaps]
+      operationId: createSwap
+      summary: Create a swap
+      description: |
+        Creates an order and returns a one-time deposit address. The payout address is
+        checked before the order exists. Show the user `depositAddress` and the exact
+        `amount`. When `depositExtraId` is set, the deposit must include it as the memo
+        or tag. Do not reuse a deposit address for a later swap.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSwapRequest"
+            examples:
+              btcToEth:
+                value:
+                  from: btc
+                  to: eth
+                  amount: "0.1"
+                  address: "0xYourEthereumAddress"
+      responses:
+        "201":
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SwapOrder"
+        "400":
+          $ref: "#/components/responses/SwapCreateErrors"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "502":
+          description: Upstream failure, including `deposit_memo_unknown` when the order exists but the deposit memo could not be read yet.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                depositMemoUnknown:
+                  value:
+                    error:
+                      code: deposit_memo_unknown
+                      message: The order exists but its deposit memo could not be read yet.
+                      id: a1b2c3d4e5f6a7
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/swaps/{id}:
+    get:
+      tags: [Swaps]
+      operationId: getSwap
+      summary: Get swap status
+      parameters:
+        - $ref: "#/components/parameters/SwapId"
+      responses:
+        "200":
+          description: Current order status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SwapStatus"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "502":
+          $ref: "#/components/responses/UpstreamError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/payment-links:
+    post:
+      tags: [Payment links]
+      operationId: createPaymentLink
+      summary: Create a payment link
+      description: |
+        Makes a page at `https://xswap.to/pay/{id}/` where anyone can pay with a coin
+        they hold. Each payment is a floating-rate swap paid out to `address` in
+        `currency`. Share `url`. Keep `key` private: it is returned only once.
+        `title`, `details`, and `contact` are shown as plain text; web links are refused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePaymentLinkRequest"
+            examples:
+              invoice:
+                value:
+                  currency: usdttrc20
+                  address: TYourTronAddress
+                  amount: "49"
+                  title: Logo design, invoice 12
+      responses:
+        "201":
+          description: Link created. `key` is returned once.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentLinkCreated"
+        "400":
+          $ref: "#/components/responses/PaymentLinkCreateErrors"
+        "403":
+          $ref: "#/components/responses/Blocked"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "502":
+          $ref: "#/components/responses/UpstreamError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/payment-links/{id}:
+    get:
+      tags: [Payment links]
+      operationId: getPaymentLink
+      summary: Get a payment link
+      description: |
+        Without `X-Link-Key`, returns what the payer page shows. With the key, also
+        returns the payout address and the newest 30 payments. Open payments refresh
+        about every two minutes.
+      parameters:
+        - $ref: "#/components/parameters/PaymentLinkId"
+        - $ref: "#/components/parameters/LinkKey"
+      responses:
+        "200":
+          description: Public link info, or the private view when the key is valid
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/PaymentLinkPublic"
+                  - $ref: "#/components/schemas/PaymentLinkPrivate"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Unknown link, or the link is switched off (`link_off`) unless the maker sends the key.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                notFound:
+                  value:
+                    error:
+                      code: not_found
+                      message: No payment link with this id.
+                linkOff:
+                  value:
+                    error:
+                      code: link_off
+                      message: This payment link is switched off.
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/v1/payment-links/{id}/off:
+    post:
+      tags: [Payment links]
+      operationId: disablePaymentLink
+      summary: Switch a payment link off
+      parameters:
+        - $ref: "#/components/parameters/PaymentLinkId"
+        - $ref: "#/components/parameters/LinkKeyRequired"
+      responses:
+        "200":
+          description: Link switched off
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentLinkPublic"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/v1/payment-links/{id}/on:
+    post:
+      tags: [Payment links]
+      operationId: enablePaymentLink
+      summary: Switch a payment link on
+      parameters:
+        - $ref: "#/components/parameters/PaymentLinkId"
+        - $ref: "#/components/parameters/LinkKeyRequired"
+      responses:
+        "200":
+          description: Link switched on
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentLinkPublic"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+components:
+  parameters:
+    CurrencyQuery:
+      name: q
+      in: query
+      required: false
+      description: Words to match against the id, symbol, name, or network. Every word must match.
+      schema:
+        type: string
+      examples:
+        usdtTron:
+          value: usdt tron
+    CurrencyLimit:
+      name: limit
+      in: query
+      required: false
+      description: Most results to return.
+      schema:
+        type: integer
+        minimum: 1
+    FromCurrency:
+      name: from
+      in: query
+      required: true
+      description: Currency id to send.
+      schema:
+        type: string
+      examples:
+        btc:
+          value: btc
+    ToCurrency:
+      name: to
+      in: query
+      required: true
+      description: Currency id to receive.
+      schema:
+        type: string
+      examples:
+        eth:
+          value: eth
+    Amount:
+      name: amount
+      in: query
+      required: true
+      description: Amount of `from` to send, as a decimal like `0.1`.
+      schema:
+        $ref: "#/components/schemas/DecimalAmount"
+    SwapId:
+      name: id
+      in: path
+      required: true
+      description: Swap id returned by `POST /api/v1/swaps`.
+      schema:
+        type: string
+    PaymentLinkId:
+      name: id
+      in: path
+      required: true
+      description: Payment link id, the characters after `/pay/` in its url.
+      schema:
+        type: string
+    LinkKey:
+      name: X-Link-Key
+      in: header
+      required: false
+      description: Private payment-link key. When present, the response includes the payout address and newest 30 payments.
+      schema:
+        type: string
+    LinkKeyRequired:
+      name: X-Link-Key
+      in: header
+      required: true
+      description: Private payment-link key returned once by `POST /api/v1/payment-links`.
+      schema:
+        type: string
+  responses:
+    BadRequest:
+      description: Missing or invalid field
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    QuoteErrors:
+      description: Invalid pair, amount, or currency
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            amountTooSmall:
+              value:
+                error:
+                  code: amount_too_small
+                  message: The minimum for this pair is 0.000016 BTC.
+                  minAmount: "0.000016"
+                  maxAmount: null
+            ambiguous:
+              value:
+                error:
+                  code: ambiguous_currency
+                  message: "USDT is listed on several networks. Use one of these ids: usdterc20 (Ethereum), usdttrc20 (TRON)."
+    SwapCreateErrors:
+      description: Invalid swap request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    PaymentLinkCreateErrors:
+      description: Invalid payment-link request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Forbidden:
+      description: Payment link key missing or belongs to another link
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              code: forbidden
+              message: The payment link key is missing or belongs to another link.
+    Blocked:
+      description: Payment links cannot be made for this payout address or from this IP
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              code: blocked
+              message: Payment links cannot be made for this payout address or from this IP address.
+    NotFound:
+      description: Unknown endpoint, swap id, or payment link id
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              code: not_found
+              message: No swap with this id.
+    MethodNotAllowed:
+      description: Wrong HTTP method
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              code: method_not_allowed
+              message: Use GET for this endpoint.
+    RateLimited:
+      description: Too many calls. Wait for the seconds in `Retry-After`.
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+          description: Seconds to wait before retrying.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              code: rate_limited
+              message: Too many calls.
+    UpstreamError:
+      description: The exchange service did not answer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Unavailable:
+      description: Service unavailable
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+  schemas:
+    DecimalAmount:
+      type: string
+      description: Positive decimal amount written like `0.1`.
+      examples: ["0.1"]
+    Currency:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - ticker
+        - name
+        - network
+        - networkName
+        - tokenContract
+        - hasExtraId
+        - canSend
+        - canReceive
+      properties:
+        id:
+          type: string
+          description: Network-specific currency id, for example `usdttrc20`.
+        ticker:
+          type: string
+        name:
+          type: string
+        network:
+          type: string
+          description: Network code, for example `trx`.
+        networkName:
+          type: string
+        tokenContract:
+          type: ["string", "null"]
+        hasExtraId:
+          type: boolean
+          description: True when addresses on that network can need a memo or tag.
+        canSend:
+          type: boolean
+        canReceive:
+          type: boolean
+    CurrencyList:
+      type: object
+      additionalProperties: false
+      required: [total, currencies]
+      properties:
+        total:
+          type: integer
+        currencies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Currency"
+    Quote:
+      type: object
+      required:
+        - from
+        - to
+        - amount
+        - estimatedAmount
+        - minAmount
+        - maxAmount
+        - depositFee
+        - payoutFee
+        - etaMinutes
+        - rateType
+        - warnings
+      properties:
+        from:
+          $ref: "#/components/schemas/Currency"
+        to:
+          $ref: "#/components/schemas/Currency"
+        amount:
+          $ref: "#/components/schemas/DecimalAmount"
+        estimatedAmount:
+          $ref: "#/components/schemas/DecimalAmount"
+        minAmount:
+          $ref: "#/components/schemas/DecimalAmount"
+        maxAmount:
+          type: ["string", "null"]
+        depositFee:
+          $ref: "#/components/schemas/DecimalAmount"
+        payoutFee:
+          $ref: "#/components/schemas/DecimalAmount"
+        etaMinutes:
+          type: string
+          description: Exchange partner time forecast, for example `10-60`.
+        rateType:
+          type: string
+          enum: [floating]
+        warnings:
+          type: array
+          items:
+            type: string
+    CreateSwapRequest:
+      type: object
+      additionalProperties: false
+      required: [from, to, amount, address]
+      properties:
+        from:
+          type: string
+        to:
+          type: string
+        amount:
+          $ref: "#/components/schemas/DecimalAmount"
+        address:
+          type: string
+          description: Wallet address that receives `to`. Must be on the network of `to`.
+        extraId:
+          type: string
+          description: Memo or tag of the payout address, when the receiving wallet needs one.
+    SwapOrder:
+      type: object
+      required:
+        - id
+        - from
+        - to
+        - amount
+        - depositAddress
+        - depositExtraId
+        - payoutAddress
+        - payoutExtraId
+        - trackUrl
+        - warnings
+      properties:
+        id:
+          type: string
+        from:
+          $ref: "#/components/schemas/Currency"
+        to:
+          $ref: "#/components/schemas/Currency"
+        amount:
+          $ref: "#/components/schemas/DecimalAmount"
+        depositAddress:
+          type: string
+        depositExtraId:
+          type: ["string", "null"]
+        payoutAddress:
+          type: string
+        payoutExtraId:
+          type: ["string", "null"]
+        trackUrl:
+          type: string
+          format: uri
+        warnings:
+          type: array
+          items:
+            type: string
+    SwapStatusValue:
+      type: string
+      enum:
+        - new
+        - waiting
+        - confirming
+        - exchanging
+        - sending
+        - finished
+        - verifying
+        - failed
+        - refunded
+        - expired
+    SwapStatus:
+      type: object
+      required:
+        - id
+        - status
+        - from
+        - to
+        - expectedAmountFrom
+        - expectedAmountTo
+        - amountFrom
+        - amountTo
+        - depositAddress
+        - depositExtraId
+        - payoutAddress
+        - payoutExtraId
+        - depositHash
+        - payoutHash
+        - createdAt
+        - updatedAt
+        - trackUrl
+      properties:
+        id:
+          type: string
+        status:
+          $ref: "#/components/schemas/SwapStatusValue"
+        from:
+          type: string
+        to:
+          type: string
+        expectedAmountFrom:
+          $ref: "#/components/schemas/DecimalAmount"
+        expectedAmountTo:
+          $ref: "#/components/schemas/DecimalAmount"
+        amountFrom:
+          type: ["string", "null"]
+        amountTo:
+          type: ["string", "null"]
+        depositAddress:
+          type: string
+        depositExtraId:
+          type: ["string", "null"]
+        payoutAddress:
+          type: ["string", "null"]
+          description: Null on payment-link swaps. Those responses also set `payLink` to true.
+        payoutExtraId:
+          type: ["string", "null"]
+        depositHash:
+          type: ["string", "null"]
+        payoutHash:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        trackUrl:
+          type: string
+          format: uri
+        payLink:
+          type: boolean
+    PaymentLanguage:
+      type: string
+      enum: [en, es, pt, de, tr, ru, uk, fa, ar, ja, ko, zh, th, id, vi]
+      default: en
+    CreatePaymentLinkRequest:
+      type: object
+      additionalProperties: false
+      required: [currency, address]
+      properties:
+        currency:
+          type: string
+        address:
+          type: string
+        extraId:
+          type: string
+        amount:
+          $ref: "#/components/schemas/DecimalAmount"
+        title:
+          type: string
+          maxLength: 80
+        details:
+          type: string
+          maxLength: 500
+        contact:
+          type: string
+          description: Telegram username (`@name`) or email.
+        language:
+          $ref: "#/components/schemas/PaymentLanguage"
+    PaymentLinkPublic:
+      type: object
+      required: [id, url, active, currency, amount, title, details, contact, language, createdAt]
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+          format: uri
+        active:
+          type: boolean
+        currency:
+          $ref: "#/components/schemas/Currency"
+        amount:
+          type: ["string", "null"]
+        title:
+          type: string
+        details:
+          type: string
+        contact:
+          type: string
+        language:
+          $ref: "#/components/schemas/PaymentLanguage"
+        createdAt:
+          type: string
+          format: date-time
+    Payment:
+      type: object
+      required:
+        - id
+        - createdAt
+        - payWith
+        - expectedAmount
+        - status
+        - amountSent
+        - amountReceived
+        - trackUrl
+      properties:
+        id:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        payWith:
+          type: string
+        expectedAmount:
+          $ref: "#/components/schemas/DecimalAmount"
+        status:
+          $ref: "#/components/schemas/SwapStatusValue"
+        amountSent:
+          type: ["string", "null"]
+        amountReceived:
+          type: ["string", "null"]
+        trackUrl:
+          type: string
+          format: uri
+    PaymentLinkCreated:
+      allOf:
+        - $ref: "#/components/schemas/PaymentLinkPublic"
+        - type: object
+          required: [address, extraId, key, manageUrl]
+          properties:
+            address:
+              type: string
+            extraId:
+              type: ["string", "null"]
+            key:
+              type: string
+              description: Private key returned once. xswap.to stores only a hash of it.
+            manageUrl:
+              type: string
+              format: uri
+    PaymentLinkPrivate:
+      allOf:
+        - $ref: "#/components/schemas/PaymentLinkPublic"
+        - type: object
+          required: [address, extraId, paymentsTotal, payments]
+          properties:
+            address:
+              type: string
+            extraId:
+              type: ["string", "null"]
+            paymentsTotal:
+              type: integer
+            payments:
+              type: array
+              maxItems: 30
+              items:
+                $ref: "#/components/schemas/Payment"
+    ApiRoot:
+      type: object
+      required: [name, version, docs, mcp, endpoints]
+      properties:
+        name:
+          type: string
+        version:
+          type: integer
+        docs:
+          type: string
+          format: uri
+        mcp:
+          type: string
+          format: uri
+        endpoints:
+          type: array
+          items:
+            type: string
+    ErrorCode:
+      type: string
+      description: Stable machine-readable error code. Other 400 codes may come from the exchange partner, for example `pair_is_inactive`.
+      enum:
+        - bad_request
+        - unknown_currency
+        - ambiguous_currency
+        - pair_unavailable
+        - amount_too_small
+        - amount_too_large
+        - invalid_address
+        - forbidden
+        - blocked
+        - not_found
+        - link_off
+        - method_not_allowed
+        - rate_limited
+        - deposit_memo_unknown
+        - upstream_error
+        - unavailable
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              $ref: "#/components/schemas/ErrorCode"
+            message:
+              type: string
+            minAmount:
+              type: ["string", "null"]
+            maxAmount:
+              type: ["string", "null"]
+            id:
+              type: string
+              description: Present on `deposit_memo_unknown` so the caller can poll swap status.
+          additionalProperties: true

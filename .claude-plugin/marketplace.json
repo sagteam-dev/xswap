@@ -1,0 +1,24 @@
+{
+  "name": "xswap",
+  "owner": {
+    "name": "xswap.to",
+    "email": "master@xswap.to",
+    "url": "https://xswap.to/"
+  },
+  "description": "XSwap plugins for no-account crypto swap quotes, orders, and payment links.",
+  "plugins": [
+    {
+      "name": "xswap",
+      "source": "./",
+      "description": "Hosted XSwap MCP server and skill for crypto swaps and payment links.",
+      "version": "1.0.0",
+      "category": "finance",
+      "author": {
+        "name": "xswap.to",
+        "email": "master@xswap.to",
+        "url": "https://xswap.to/"
+      },
+      "license": "MIT"
+    }
+  ]
+}

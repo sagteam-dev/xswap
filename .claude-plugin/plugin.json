@@ -1,0 +1,22 @@
+{
+  "name": "xswap",
+  "displayName": "XSwap",
+  "version": "1.0.0",
+  "description": "Search 575 currency listings, quote floating-rate crypto swaps, create orders, and manage payment links through the hosted xswap.to MCP server.",
+  "author": {
+    "name": "xswap.to",
+    "email": "master@xswap.to",
+    "url": "https://xswap.to/"
+  },
+  "homepage": "https://xswap.to/developers/",
+  "repository": "https://github.com/sagteam-dev/xswap",
+  "license": "MIT",
+  "keywords": ["mcp", "crypto", "swap", "finance", "payment-links"],
+  "icon": "./assets/logo-400.png",
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "privacyPolicyUrl": "https://xswap.to/privacy/",
+  "termsOfServiceUrl": "https://xswap.to/terms/",
+  "supportUrl": "https://xswap.to/contact/",
+  "documentationUrl": "https://xswap.to/developers/"
+}

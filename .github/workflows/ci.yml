@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  mcp:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  openapi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npx --yes @redocly/cli@2 lint api/openapi.yaml
+
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install jsonschema
+      - run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator, Draft7Validator
+          import urllib.request
+          def load(url):
+              with urllib.request.urlopen(url) as r:
+                  return json.load(r)
+          Draft7Validator(load('https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json')).validate(json.loads(Path('server.json').read_text()))
+          Draft7Validator(load('https://glama.ai/mcp/schemas/server.json')).validate(json.loads(Path('glama.json').read_text()))
+          Draft202012Validator(load('https://agent-plugins.org/schemas/1.0.0/plugin.schema.json')).validate(json.loads(Path('plugin.json').read_text()))
+          print('manifests valid')
+          PY
+      - run: npm test
+        working-directory: packages/npm
+      - run: PYTHONPATH=src python3 -m unittest tests/test_bridge.py
+        working-directory: packages/pypi

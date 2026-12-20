@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sagteam-dev/xswap",
+  "title": "XSwap",
+  "description": "No-account crypto swap MCP server for quotes, orders, and payment links.",
+  "version": "1.0.0",
+  "websiteUrl": "https://xswap.to/developers/",
+  "repository": {
+    "url": "https://github.com/sagteam-dev/xswap",
+    "source": "github",
+    "id": "1504171952"
+  },
+  "icons": [
+    {
+      "src": "https://xswap.to/assets/icons/icon-192.png?v=2",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://xswap.to/mcp"
+    }
+  ]
+}

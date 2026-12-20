@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "xswap-local": {
+      "command": "node",
+      "args": ["/absolute/path/to/xswap/mcp/dist/index.js"]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "xswap",
+  "version": "1.0.0",
+  "description": "Quote and set up no-account floating-rate crypto swaps and payment links through the hosted xswap.to MCP server.",
+  "mcpServers": {
+    "xswap": {
+      "httpUrl": "https://xswap.to/mcp"
+    }
+  }
+}
