@@ -5,13 +5,17 @@
   "description": "Read-only XSwap currency search and floating-rate swap quotes. Does not create orders or payment links.",
   "author": {
     "name": "xswap.to",
-    "email": "master@xswap.to",
     "url": "https://xswap.to/"
   },
   "homepage": "https://xswap.to/developers/",
   "repository": "https://github.com/sagteam-dev/xswap",
   "license": "MIT",
-  "keywords": ["mcp", "crypto", "quotes", "xswap"],
+  "keywords": [
+    "mcp",
+    "crypto",
+    "quotes",
+    "xswap"
+  ],
   "icon": "./.claude-plugin/icon.png",
   "skills": "./skills",
   "mcpServers": "./.mcp.json",

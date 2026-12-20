@@ -5,7 +5,6 @@
   "description": "Search currencies, quote floating-rate crypto swaps, create orders, and manage payment links with the hosted xswap.to MCP server.",
   "author": {
     "name": "xswap.to",
-    "email": "master@xswap.to",
     "url": "https://xswap.to/"
   },
   "homepage": "https://xswap.to/developers/",
@@ -14,5 +13,10 @@
   "logo": "assets/logo-400.png",
   "skills": "skills",
   "mcpServers": ".mcp.json",
-  "keywords": ["mcp", "crypto", "swap", "xswap"]
+  "keywords": [
+    "mcp",
+    "crypto",
+    "swap",
+    "xswap"
+  ]
 }

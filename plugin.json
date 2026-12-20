@@ -5,13 +5,18 @@
   "description": "No-account crypto swap quotes, orders, and payment links via the hosted xswap.to MCP server.",
   "author": {
     "name": "xswap.to",
-    "email": "master@xswap.to",
     "url": "https://xswap.to/"
   },
   "homepage": "https://xswap.to/developers/",
   "repository": "https://github.com/sagteam-dev/xswap",
   "license": "MIT",
-  "keywords": ["mcp", "crypto", "swap", "xswap", "payment-links"],
+  "keywords": [
+    "mcp",
+    "crypto",
+    "swap",
+    "xswap",
+    "payment-links"
+  ],
   "extensions": {
     "com.nousresearch.hermes": {
       "servers": {

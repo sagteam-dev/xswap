@@ -2,7 +2,6 @@
   "name": "xswap",
   "owner": {
     "name": "xswap.to",
-    "email": "master@xswap.to",
     "url": "https://xswap.to/"
   },
   "description": "XSwap plugins for no-account crypto swap quotes, orders, and payment links.",
@@ -15,7 +14,6 @@
       "category": "finance",
       "author": {
         "name": "xswap.to",
-        "email": "master@xswap.to",
         "url": "https://xswap.to/"
       },
       "license": "MIT"

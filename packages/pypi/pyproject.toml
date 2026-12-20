@@ -9,7 +9,7 @@ description = "stdio-to-HTTP bridge for the hosted xswap.to MCP server"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "xswap.to", email = "master@xswap.to" }]
+authors = [{ name = "xswap.to" }]
 keywords = ["mcp", "xswap", "crypto", "swap"]
 classifiers = [
   "License :: OSI Approved :: MIT License",
