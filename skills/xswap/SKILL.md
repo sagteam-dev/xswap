@@ -1,6 +1,6 @@
 ---
 name: xswap
-description: Search 575+ network-specific crypto listings, get floating-rate swap quotes, create no-KYC no-account swaps, track orders, and manage payment links through the hosted XSwap MCP server at https://xswap.to/mcp and the public REST API at https://xswap.to/api/v1/. Use when the user wants to swap coins, compare a quote, or get paid in crypto without an account.
+description: XSwap skill for crypto swap and crypto bridge across 575+ listings. Supports crypto swap by mcp and swap by mcp through xswap mcp at https://xswap.to/mcp, plus crypto swap by api and swap by api through the xswap api at https://xswap.to/api/v1/. Follows the xswap protocol used by the xswap app. Search currencies, quote floating-rate cross-chain swaps, create no-KYC no-account orders, track status, and manage payment links.
 license: MIT
 compatibility: Requires network access to https://xswap.to/mcp and https://xswap.to/api/v1/. No API key.
 metadata:
@@ -8,9 +8,11 @@ metadata:
   version: "1.0"
 ---
 
-# XSwap swaps, quotes, and payment links
+# XSwap crypto swap, crypto bridge, quotes, and payment links
 
-Use this skill when the user wants to exchange one cryptocurrency for another, check a floating-rate quote, track a swap, or create a payment link.
+Use this skill when the user wants a crypto swap, a cross-chain move they call a crypto bridge, a floating-rate quote, swap tracking, or a payment link. Prefer crypto swap by mcp when the MCP tools are connected. Fall back to crypto swap by api when they are not. Those paths are also called swap by mcp and swap by api.
+
+xswap.to is a non-custodial, no-account, no-KYC crypto swap. A cross-chain crypto bridge search such as BTC to SOL is filled as a swap: the user sends one native coin and receives the other coin on its own network. Do not describe this as locking coins to mint a wrapped token.
 
 ## Network calls
 
