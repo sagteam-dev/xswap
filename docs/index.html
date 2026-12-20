@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>XSwap MCP Server and Crypto Swap API for AI Agents</title>
-    <meta name="description" content="Use the xswap.to MCP server and REST API to search 575 currency listings, quote floating-rate crypto swaps, create orders, and manage payment links. No account or API key required.">
+    <title>XSwap Protocol, XSwap API, and XSwap App for AI Agents</title>
+    <meta name="description" content="Add the XSwap skill and MCP server, call the xswap api, or swap in the xswap app. The xswap protocol covers quote to payout across 575 listings. No account or API key.">
+    <meta name="keywords" content="xswap protocol, xswap api, xswap app, xswap mcp, xswap skill, crypto swap api">
     <meta name="robots" content="index, follow">
     <meta name="author" content="xswap.to">
     <meta name="theme-color" content="#0c1210">
@@ -14,16 +15,16 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="XSwap Developers">
-    <meta property="og:title" content="XSwap MCP Server and Crypto Swap API for AI Agents">
-    <meta property="og:description" content="Quote and set up non-custodial crypto swaps from Claude, Cursor, or your own app. Public REST API and MCP server, no API key.">
+    <meta property="og:title" content="XSwap Protocol, XSwap API, and XSwap App for AI Agents">
+    <meta property="og:description" content="Install the XSwap skill, connect MCP, or call the xswap api. Same xswap protocol as the xswap app. No API key.">
     <meta property="og:url" content="https://sagteam-dev.github.io/xswap/">
     <meta property="og:image" content="https://xswap.to/assets/og-home.jpg?v=2">
     <meta property="og:image:alt" content="xswap.to crypto swap service">
     <meta property="og:locale" content="en_US">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="XSwap MCP Server and Crypto Swap API for AI Agents">
-    <meta name="twitter:description" content="Public MCP server and REST API for floating-rate crypto swaps across 575 currency and network listings.">
+    <meta name="twitter:title" content="XSwap Protocol, XSwap API, and XSwap App for AI Agents">
+    <meta name="twitter:description" content="XSwap skill, MCP server, xswap api, and xswap app for floating-rate crypto swaps across 575 listings.">
     <meta name="twitter:image" content="https://xswap.to/assets/og-home.jpg?v=2">
 
     <link rel="stylesheet" href="styles.css">
@@ -36,9 +37,11 @@
             "@type": "Organization",
             "@id": "https://xswap.to/#organization",
             "name": "xswap.to",
+            "alternateName": ["xswap", "xswap app", "xswap protocol"],
             "url": "https://xswap.to/",
             "logo": "https://xswap.to/assets/og-home.jpg?v=2",
             "telephone": "+44 7351 443506",
+            "keywords": "xswap protocol, xswap api, xswap app",
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "Suite 606, Apricot Tower, Dubai Silicon Oasis",
@@ -47,18 +50,22 @@
             },
             "sameAs": [
               "https://xswap.to/",
+              "https://xswap.to/xswap-protocol/",
               "https://www.trustpilot.com/review/xswap.to",
               "https://t.me/xswap_to",
+              "https://t.me/xswaptoBot",
               "https://github.com/sagteam-dev/xswap"
             ]
           },
           {
             "@type": "WebAPI",
             "@id": "https://sagteam-dev.github.io/xswap/#api",
-            "name": "xswap.to REST API",
-            "description": "JSON REST API for currency search, floating-rate quotes, swap creation, swap status, and payment links. No API key required.",
+            "name": "xswap api",
+            "alternateName": ["XSwap API", "xswap.to REST API"],
+            "description": "JSON REST API for currency search, floating-rate quotes, swap creation, swap status, and payment links. No API key required. Orders follow the xswap protocol.",
             "url": "https://xswap.to/api/v1/",
             "documentation": "https://xswap.to/developers/",
+            "keywords": "xswap api, xswap protocol, xswap app",
             "provider": { "@id": "https://xswap.to/#organization" },
             "termsOfService": "https://xswap.to/terms/"
           },
@@ -66,11 +73,13 @@
             "@type": "SoftwareApplication",
             "@id": "https://sagteam-dev.github.io/xswap/#mcp",
             "name": "XSwap MCP Server",
+            "alternateName": ["xswap mcp", "xswap api MCP"],
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Any",
             "url": "https://xswap.to/mcp",
             "downloadUrl": "https://github.com/sagteam-dev/xswap",
             "softwareHelp": "https://xswap.to/developers/",
+            "keywords": "xswap protocol, xswap api, xswap app",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -87,15 +96,95 @@
             "provider": { "@id": "https://xswap.to/#organization" }
           },
           {
+            "@type": "SoftwareApplication",
+            "@id": "https://xswap.to/#app",
+            "name": "xswap app",
+            "alternateName": ["xswap.to", "XSwap"],
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web, Telegram",
+            "url": "https://xswap.to/",
+            "description": "No-account crypto swap app. The xswap protocol runs on the website and in Telegram @xswaptoBot.",
+            "keywords": "xswap app, xswap protocol, xswap api",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "provider": { "@id": "https://xswap.to/#organization" }
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://sagteam-dev.github.io/xswap/#howto",
+            "name": "How to add the XSwap Skill and MCP server",
+            "description": "Install the XSwap Agent Skill, connect the hosted MCP server, or call the xswap api in under 30 seconds.",
+            "totalTime": "PT1M",
+            "keywords": "xswap protocol, xswap api, xswap app",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Add the Agent Skill",
+                "text": "Run npx skills add sagteam-dev/xswap, or copy skills/xswap/SKILL.md into your agent's skills folder.",
+                "url": "https://sagteam-dev.github.io/xswap/#install"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Connect the MCP server",
+                "text": "Run claude mcp add --transport http xswap https://xswap.to/mcp, or paste the client config for Cursor, VS Code, Windsurf, Cline, or Claude Desktop.",
+                "url": "https://sagteam-dev.github.io/xswap/#mcp"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Call the xswap api",
+                "text": "GET https://xswap.to/api/v1/quote?from=btc&to=eth&amount=0.1. No API key is required.",
+                "url": "https://sagteam-dev.github.io/xswap/#api"
+              }
+            ]
+          },
+          {
             "@type": "FAQPage",
             "@id": "https://sagteam-dev.github.io/xswap/#faq",
             "mainEntity": [
               {
                 "@type": "Question",
+                "name": "What is the xswap protocol?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The xswap protocol is the quote-to-payout flow every order follows: floating-rate quote, one-time deposit address, user deposit, exchange, and payout. The xswap app, Telegram bot, xswap api, and MCP server use the same rules."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the xswap api?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The xswap api is the public JSON REST API at https://xswap.to/api/v1/. It needs no account and no API key."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the xswap app?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The xswap app is the no-account swap experience at https://xswap.to/ and in Telegram @xswaptoBot. Payment Links are at https://xswap.to/pay/."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I add the XSwap skill and MCP server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Run npx skills add sagteam-dev/xswap for the skill, and claude mcp add --transport http xswap https://xswap.to/mcp for Claude Code. Cursor, VS Code, Windsurf, Cline, Gemini CLI, and Claude Desktop configs are on this page."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Do I need an API key to use XSwap?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. The REST API at https://xswap.to/api/v1/ and the MCP server at https://xswap.to/mcp need no account and no API key."
+                  "text": "No. The xswap api at https://xswap.to/api/v1/ and the MCP server at https://xswap.to/mcp need no account and no API key."
                 }
               },
               {
@@ -145,8 +234,9 @@
           <span>xswap.to developers</span>
         </a>
         <nav aria-label="Primary">
+          <a href="#install">Install</a>
           <a href="#mcp">MCP</a>
-          <a href="#api">REST API</a>
+          <a href="#api">XSwap API</a>
           <a href="#pay">Payment Links</a>
           <a href="#faq">FAQ</a>
           <a class="nav-cta" href="https://xswap.to/developers/">Official docs</a>
@@ -156,18 +246,20 @@
 
     <main id="content">
       <section class="hero wrap">
-        <p class="eyebrow">Non-custodial · no account · floating rate</p>
-        <h1>Crypto swap MCP server and REST API for AI agents</h1>
+        <p class="eyebrow">XSwap protocol · no account · floating rate</p>
+        <h1>XSwap protocol, xswap api, and xswap app for AI agents</h1>
         <p class="lede">
-          Connect Claude, Cursor, or VS Code to
+          Add the XSwap skill, connect
           <a href="https://xswap.to/mcp">https://xswap.to/mcp</a>,
-          or call <a href="https://xswap.to/api/v1/">https://xswap.to/api/v1/</a>
-          from your own app. Search 575 currency and network listings, quote a swap,
-          create a one-time deposit address, and follow the order. No sign-in and no API key.
+          or call the <a href="https://xswap.to/api/v1/">xswap api</a>.
+          The same xswap protocol runs in the
+          <a href="https://xswap.to/">xswap app</a>:
+          quote, one-time deposit address, user deposit, payout.
+          Search 575 currency and network listings. No sign-in and no API key.
         </p>
         <div class="hero-actions">
-          <a class="button" href="https://xswap.to/">Swap on xswap.to</a>
-          <a class="button button-secondary" href="https://xswap.to/developers/">Read the developer docs</a>
+          <a class="button" href="#install">Add the skill and MCP</a>
+          <a class="button button-secondary" href="https://xswap.to/">Open the xswap app</a>
         </div>
         <ul class="stats">
           <li><strong>575</strong> currency / network listings</li>
@@ -175,6 +267,147 @@
           <li><strong>15</strong> site languages</li>
           <li><strong>0</strong> API keys</li>
         </ul>
+      </section>
+
+      <section id="install" class="wrap section">
+        <h2>How to add the XSwap Skill &amp; MCP</h2>
+        <p>
+          Pick one path. Each takes under 30 seconds. The skill teaches an agent how
+          swaps work. MCP gives the agent the six tools. The REST API is the same flow over HTTPS.
+        </p>
+
+        <div class="tabs" data-tabs>
+          <div class="tablist" role="tablist" aria-label="30-second quickstart">
+            <button type="button" class="tab" role="tab" id="tab-skill" aria-controls="panel-skill" aria-selected="true">Agent Skill</button>
+            <button type="button" class="tab" role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false" tabindex="-1">MCP server</button>
+            <button type="button" class="tab" role="tab" id="tab-api" aria-controls="panel-api" aria-selected="false" tabindex="-1">XSwap API</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-skill" aria-labelledby="tab-skill">
+            <p>Install the full <code>xswap</code> skill from skills.sh:</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>skills.sh · universal CLI</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>npx skills add sagteam-dev/xswap</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>List skills in the repo</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>npx skills add sagteam-dev/xswap --list</code></pre>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-mcp" aria-labelledby="tab-mcp" hidden>
+            <p>Connect Claude Code to the hosted MCP server:</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>Claude Code · hosted MCP</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>claude mcp add --transport http xswap https://xswap.to/mcp</code></pre>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-api" aria-labelledby="tab-api" hidden>
+            <p>Call the REST API with no key:</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>REST API · floating-rate quote</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>curl "https://xswap.to/api/v1/quote?from=btc&amp;to=eth&amp;amount=0.1"</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <p class="note">Then ask: “Search XSwap for USDT on TRON and quote 0.01 BTC to ETH.”</p>
+
+        <h3>Agent Skills</h3>
+        <p>
+          Full skill: <a href="https://github.com/sagteam-dev/xswap/blob/main/skills/xswap/SKILL.md"><code>skills/xswap/SKILL.md</code></a>.
+          Read-only quotes: <a href="https://github.com/sagteam-dev/xswap/blob/main/plugin/skills/xswap-quotes/SKILL.md"><code>plugin/skills/xswap-quotes/SKILL.md</code></a>.
+        </p>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>skills.sh / Universal CLI</h3>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>Install</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>npx skills add sagteam-dev/xswap --list
+npx skills add sagteam-dev/xswap</code></pre>
+            </div>
+            <p>Quotes-only skill:</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>xswap-quotes</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>npx skills add https://github.com/sagteam-dev/xswap/tree/main/plugin/skills/xswap-quotes</code></pre>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Claude Code</h3>
+            <p>Marketplace catalog: <code>.claude-plugin/marketplace.json</code></p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>Plugin install</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>claude plugin marketplace add sagteam-dev/xswap
+claude plugin install xswap@xswap</code></pre>
+            </div>
+            <p>Or copy the skill to <code>.claude/skills/xswap/SKILL.md</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Cursor</h3>
+            <p>Copy the skill to <code>.cursor/skills/xswap/SKILL.md</code>. Plugin manifest: <code>.cursor-plugin/plugin.json</code>. MCP in <code>~/.cursor/mcp.json</code>:</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>~/.cursor/mcp.json</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>{ "mcpServers": { "xswap": { "url": "https://xswap.to/mcp" } } }</code></pre>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Gemini CLI</h3>
+            <p>Uses <code>gemini-extension.json</code>.</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>Extension install</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>gemini extensions install https://github.com/sagteam-dev/xswap</code></pre>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Cline / Roo Code</h3>
+            <p>Cline guide: <a href="https://github.com/sagteam-dev/xswap/blob/main/llms-install.md">llms-install.md</a></p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>cline mcp add</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>cline mcp add xswap https://xswap.to/mcp --transport http --yes</code></pre>
+            </div>
+            <p>Roo Code uses <code>"type": "streamable-http"</code> in <code>.roo/mcp.json</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Manual / any AI agent</h3>
+            <p>Drop <code>skills/xswap/SKILL.md</code> into the agent’s skills folder, or point the agent at <a href="https://xswap.to/llms.txt">https://xswap.to/llms.txt</a>.</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>Raw skill file</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>https://raw.githubusercontent.com/sagteam-dev/xswap/main/skills/xswap/SKILL.md</code></pre>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section class="wrap quote-panel" aria-labelledby="quote-heading">
@@ -192,29 +425,111 @@
       </section>
 
       <section id="mcp" class="wrap section">
-        <h2>MCP server for Claude, Cursor, and VS Code</h2>
+        <h2>MCP server configs for every client</h2>
         <p>
           The hosted server speaks Streamable HTTP at
           <a href="https://xswap.to/mcp">https://xswap.to/mcp</a>
-          and needs no sign-in. A local stdio build of the same six tools lives in this repository.
+          and needs no sign-in. A local stdio build of the same six tools lives in the repository under <code>mcp/</code> and <code>packages/</code>.
         </p>
         <div class="snippet">
           <div class="snippet-bar">
             <span>Claude Code · hosted MCP</span>
-            <button type="button" class="copy" data-copy="claude mcp add --transport http xswap https://xswap.to/mcp">Copy</button>
+            <button type="button" class="copy">Copy</button>
           </div>
           <pre><code>claude mcp add --transport http xswap https://xswap.to/mcp</code></pre>
         </div>
         <div class="grid-2">
           <article class="card">
+            <h3>Claude Desktop</h3>
+            <p>Settings → Connectors → Add custom connector → <code>https://xswap.to/mcp</code>. For the local config file, bridge with mcp-remote:</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>claude_desktop_config.json</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>{
+  "mcpServers": {
+    "xswap": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://xswap.to/mcp"]
+    }
+  }
+}</code></pre>
+            </div>
+          </article>
+          <article class="card">
             <h3>Cursor</h3>
             <p><code>~/.cursor/mcp.json</code></p>
-            <pre><code>{ "mcpServers": { "xswap": { "url": "https://xswap.to/mcp" } } }</code></pre>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>Cursor remote MCP</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>{ "mcpServers": { "xswap": { "url": "https://xswap.to/mcp" } } }</code></pre>
+            </div>
           </article>
           <article class="card">
             <h3>VS Code</h3>
             <p><code>.vscode/mcp.json</code></p>
-            <pre><code>{ "servers": { "xswap": { "type": "http", "url": "https://xswap.to/mcp" } } }</code></pre>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>VS Code remote MCP</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>{ "servers": { "xswap": { "type": "http", "url": "https://xswap.to/mcp" } } }</code></pre>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Windsurf</h3>
+            <p>Cascade <code>mcp_config.json</code>. Refresh the MCP panel after saving.</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>Windsurf remote MCP</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>{
+  "mcpServers": {
+    "xswap": {
+      "serverUrl": "https://xswap.to/mcp"
+    }
+  }
+}</code></pre>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Cline</h3>
+            <p><code>cline_mcp_settings.json</code> · type must be <code>streamableHttp</code></p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>Cline remote MCP</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>{
+  "mcpServers": {
+    "xswap": {
+      "type": "streamableHttp",
+      "url": "https://xswap.to/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}</code></pre>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Local stdio MCP</h3>
+            <p>Build once, then point the client at the binary. Ready-made files are in <code>mcp/configs/</code>.</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>Build local server</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>cd mcp
+npm install
+npm test
+npm run build
+node dist/index.js</code></pre>
+            </div>
           </article>
         </div>
         <h3>Tools</h3>
@@ -240,7 +555,7 @@
       </section>
 
       <section id="api" class="wrap section">
-        <h2>REST API quickstart</h2>
+        <h2>XSwap API quickstart</h2>
         <p>
           Base URL: <code>https://xswap.to/api/v1/</code>.
           Official reference: <a href="https://xswap.to/developers/">https://xswap.to/developers/</a>.
@@ -255,7 +570,7 @@
         <div class="snippet">
           <div class="snippet-bar">
             <span>cURL quote</span>
-            <button type="button" class="copy" data-copy='curl "https://xswap.to/api/v1/quote?from=btc&amp;to=eth&amp;amount=0.1"'>Copy</button>
+            <button type="button" class="copy">Copy</button>
           </div>
           <pre><code>curl "https://xswap.to/api/v1/quote?from=btc&amp;to=eth&amp;amount=0.1"</code></pre>
         </div>
@@ -283,6 +598,22 @@
         </ul>
       </section>
 
+      <section id="protocol" class="wrap section">
+        <h2>XSwap protocol: quote to payout</h2>
+        <p>
+          The <a href="https://xswap.to/xswap-protocol/">xswap protocol</a> is the same
+          on the xswap app, Telegram <a href="https://t.me/xswaptoBot">@xswaptoBot</a>,
+          the xswap api, and the MCP server.
+        </p>
+        <ol class="steps">
+          <li>Quote at the floating rate, with fees already counted.</li>
+          <li>Create the order and receive a one-time deposit address.</li>
+          <li>The user sends coins from their own wallet.</li>
+          <li>The exchange partner swaps after the deposit confirms.</li>
+          <li>Payout goes to the address on the order.</li>
+        </ol>
+      </section>
+
       <section id="features" class="wrap section">
         <h2>Supported swap features</h2>
         <div class="grid-3">
@@ -307,7 +638,7 @@
             <p>Orders move through new, waiting, confirming, exchanging, sending, and finished. verifying pauses a swap for a partner check.</p>
           </article>
           <article class="card">
-            <h3>Many ways in</h3>
+            <h3>XSwap app and other ways in</h3>
             <p>Use the <a href="https://xswap.to/">website</a>, <a href="https://xswap.to/pay/">Payment Links</a>, Telegram bot <a href="https://t.me/xswaptoBot">@xswaptoBot</a>, REST API, MCP server, or <a href="https://xswap.to/llms.txt">/llms.txt</a>.</p>
           </article>
         </div>
@@ -319,11 +650,12 @@
           A payment link is a page at <a href="https://xswap.to/pay/">https://xswap.to/pay/</a>
           where anyone can pay with a coin they hold. Each payment is a floating-rate swap
           paid out in the currency you chose, so the amount that arrives is close to the asked amount.
+          Create a link in the browser or with the REST API.
         </p>
         <div class="snippet">
           <div class="snippet-bar">
             <span>Create a payment link</span>
-            <button type="button" class="copy" data-copy='curl -X POST "https://xswap.to/api/v1/payment-links" -H "Content-Type: application/json" -d "{\"currency\":\"usdttrc20\",\"address\":\"TYourTronAddress\",\"amount\":\"49\",\"title\":\"Logo design, invoice 12\"}"'>Copy</button>
+            <button type="button" class="copy">Copy</button>
           </div>
           <pre><code>curl -X POST "https://xswap.to/api/v1/payment-links" \
   -H "Content-Type: application/json" \
@@ -335,6 +667,22 @@
       <section id="faq" class="wrap section">
         <h2>Developer FAQ</h2>
         <details open>
+          <summary>What is the xswap protocol?</summary>
+          <p>The xswap protocol is the quote-to-payout flow every order follows. The xswap app, Telegram bot, xswap api, and MCP server use the same quotes, address checks, and order page. Read <a href="https://xswap.to/xswap-protocol/">https://xswap.to/xswap-protocol/</a>.</p>
+        </details>
+        <details>
+          <summary>What is the xswap api?</summary>
+          <p>The xswap api is the public REST API at <a href="https://xswap.to/api/v1/">https://xswap.to/api/v1/</a>. No account and no API key. The OpenAPI 3.1 spec is <a href="https://github.com/sagteam-dev/xswap/blob/main/api/openapi.yaml">api/openapi.yaml</a>.</p>
+        </details>
+        <details>
+          <summary>What is the xswap app?</summary>
+          <p>The xswap app is the no-account swap experience at <a href="https://xswap.to/">https://xswap.to/</a> and in Telegram <a href="https://t.me/xswaptoBot">@xswaptoBot</a>. Payment Links are at <a href="https://xswap.to/pay/">https://xswap.to/pay/</a>.</p>
+        </details>
+        <details>
+          <summary>How do I add the XSwap skill and MCP server?</summary>
+          <p>Run <code>npx skills add sagteam-dev/xswap</code> for the skill, and <code>claude mcp add --transport http xswap https://xswap.to/mcp</code> for Claude Code. Cursor, VS Code, Windsurf, Cline, Gemini CLI, and Claude Desktop configs are in the install section above.</p>
+        </details>
+        <details>
           <summary>Do I need an API key to use XSwap?</summary>
           <p>No. The REST API and the hosted MCP server need no account and no API key. Answers are JSON over HTTPS.</p>
         </details>
@@ -370,9 +718,11 @@
           <p>Support: <a href="https://t.me/xswap_to">Telegram @xswap_to</a></p>
         </div>
         <div>
-          <a href="https://xswap.to/">Swap crypto</a>
-          <a href="https://xswap.to/developers/">API and MCP docs</a>
+          <a href="https://xswap.to/">XSwap app</a>
+          <a href="https://xswap.to/xswap-protocol/">XSwap protocol</a>
+          <a href="https://xswap.to/developers/">XSwap API and MCP docs</a>
           <a href="https://xswap.to/pay/">Payment Links</a>
+          <a href="https://t.me/xswaptoBot">Telegram @xswaptoBot</a>
           <a href="https://www.trustpilot.com/review/xswap.to">Trustpilot reviews</a>
           <a href="https://github.com/sagteam-dev/xswap">GitHub repository</a>
         </div>

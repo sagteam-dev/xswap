@@ -90,7 +90,7 @@ section[id], .quote-panel { scroll-margin-top: 5.5rem; }
   font-weight: 700;
 }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -0.03em; }
-h1 { font-size: clamp(2.2rem, 5vw, 4.2rem); max-width: 16ch; margin: 0.4rem 0 1rem; }
+h1 { font-size: clamp(2.2rem, 5vw, 4.2rem); max-width: 18ch; margin: 0.4rem 0 1rem; }
 .lede { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
 .button {
@@ -155,7 +155,37 @@ input {
 .card { padding: 1.1rem 1.2rem; }
 .card pre, .snippet pre, .code-block { max-width: 100%; }
 .card h3 { margin-top: 0; }
-.note, .card p, .section p, details p { color: var(--muted); }
+.note, .card p, .section p, details p, .tab-panel p { color: var(--muted); }
+
+.tabs { margin: 1.25rem 0 1.5rem; }
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+.tab {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.tab-panel {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem 0.4rem;
+}
+.card .snippet { margin: 0.75rem 0; }
 
 .snippet { overflow: hidden; margin: 1rem 0 1.5rem; }
 .snippet-bar {
