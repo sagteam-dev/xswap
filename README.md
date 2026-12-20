@@ -1,5 +1,11 @@
 # Crypto Swap and Crypto Bridge by MCP and API: XSwap Skill, Protocol, and App
 
+<p align="center">
+  <img src="assets/logo-400.png" width="96" height="96" alt="XSwap official icon for a no-account crypto swap and crypto bridge">
+</p>
+
+![XSwap — No-Account Crypto Swap & Crypto Bridge MCP Server, REST API & Agent Skill](assets/banner.jpg)
+
 [![Crypto swap](https://img.shields.io/badge/crypto%20swap-xswap.to-d6ff4b?labelColor=0c1210)](https://xswap.to/)
 [![Crypto bridge](https://img.shields.io/badge/crypto%20bridge-cross--chain-9be7c4?labelColor=0c1210)](https://xswap.to/guides/crypto-bridge-vs-swap/)
 [![MCP](https://img.shields.io/badge/MCP-xswap.to%2Fmcp-d6ff4b?labelColor=0c1210)](https://xswap.to/mcp)
@@ -24,6 +30,16 @@ The **xswap skill** is the Agent Skill in [`skills/xswap/SKILL.md`](skills/xswap
 - Language-model map: [https://xswap.to/llms.txt](https://xswap.to/llms.txt)
 
 No API key is required. xswap.to never asks for private keys or seed phrases. Creating a swap only reserves a one-time deposit address; the user sends coins from their own wallet.
+
+## Screenshots
+
+![XSwap app for a crypto swap and crypto bridge, with crypto swap by MCP and crypto swap by API](assets/screenshot-app.png)
+
+The xswap app at [https://xswap.to/](https://xswap.to/) starts a crypto swap or crypto bridge with no account.
+
+![XSwap developer docs for a crypto swap, crypto bridge, crypto swap by MCP, and crypto swap by API](assets/screenshot-developers.png)
+
+Developer docs at [https://xswap.to/developers/](https://xswap.to/developers/) cover a crypto swap by MCP and a crypto swap by API.
 
 ## How to Add the XSwap Skill & MCP for a crypto swap or crypto bridge
 
