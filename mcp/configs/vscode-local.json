@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "xswap-local": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/xswap/mcp/dist/index.js"]
+    }
+  }
+}

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XSwap MCP Server and Crypto Swap API for AI Agents</title>
+    <meta name="description" content="Use the xswap.to MCP server and REST API to search 575 currency listings, quote floating-rate crypto swaps, create orders, and manage payment links. No account or API key required.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="xswap.to">
+    <meta name="theme-color" content="#0c1210">
+    <link rel="canonical" href="https://sagteam-dev.github.io/xswap/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="XSwap Developers">
+    <meta property="og:title" content="XSwap MCP Server and Crypto Swap API for AI Agents">
+    <meta property="og:description" content="Quote and set up non-custodial crypto swaps from Claude, Cursor, or your own app. Public REST API and MCP server, no API key.">
+    <meta property="og:url" content="https://sagteam-dev.github.io/xswap/">
+    <meta property="og:image" content="https://xswap.to/assets/og-home.jpg?v=2">
+    <meta property="og:image:alt" content="xswap.to crypto swap service">
+    <meta property="og:locale" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="XSwap MCP Server and Crypto Swap API for AI Agents">
+    <meta name="twitter:description" content="Public MCP server and REST API for floating-rate crypto swaps across 575 currency and network listings.">
+    <meta name="twitter:image" content="https://xswap.to/assets/og-home.jpg?v=2">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://xswap.to/#organization",
+            "name": "xswap.to",
+            "url": "https://xswap.to/",
+            "logo": "https://xswap.to/assets/og-home.jpg?v=2",
+            "telephone": "+44 7351 443506",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Suite 606, Apricot Tower, Dubai Silicon Oasis",
+              "addressLocality": "Dubai",
+              "addressCountry": "AE"
+            },
+            "sameAs": [
+              "https://xswap.to/",
+              "https://www.trustpilot.com/review/xswap.to",
+              "https://t.me/xswap_to",
+              "https://github.com/sagteam-dev/xswap"
+            ]
+          },
+          {
+            "@type": "WebAPI",
+            "@id": "https://sagteam-dev.github.io/xswap/#api",
+            "name": "xswap.to REST API",
+            "description": "JSON REST API for currency search, floating-rate quotes, swap creation, swap status, and payment links. No API key required.",
+            "url": "https://xswap.to/api/v1/",
+            "documentation": "https://xswap.to/developers/",
+            "provider": { "@id": "https://xswap.to/#organization" },
+            "termsOfService": "https://xswap.to/terms/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://sagteam-dev.github.io/xswap/#mcp",
+            "name": "XSwap MCP Server",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "url": "https://xswap.to/mcp",
+            "downloadUrl": "https://github.com/sagteam-dev/xswap",
+            "softwareHelp": "https://xswap.to/developers/",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "search_currencies",
+              "get_quote",
+              "create_swap",
+              "get_swap_status",
+              "create_payment_link",
+              "get_payment_link"
+            ],
+            "provider": { "@id": "https://xswap.to/#organization" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://sagteam-dev.github.io/xswap/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do I need an API key to use XSwap?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The REST API at https://xswap.to/api/v1/ and the MCP server at https://xswap.to/mcp need no account and no API key."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the MCP server send funds?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. create_swap only reserves a one-time deposit address. The user sends coins from their own wallet. xswap.to never asks for private keys or seed phrases."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why do I need a currency id such as usdttrc20?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each id is one coin on one network. USDT on TRON and USDT on Ethereum are separate listings. Sending on the wrong network can lose the funds."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are swap rates fixed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Rates float. A quote is an estimate, and the final amount can differ a little. Network fees are already taken out of estimatedAmount."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do payment links work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A payment link is a public page where anyone can pay with a coin they hold. Each payment is a floating-rate swap paid out to the maker's address. The private key is returned once and is required to list payments or switch the link off."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="https://xswap.to/">
+          <span class="brand-mark" aria-hidden="true">xs</span>
+          <span>xswap.to developers</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="#mcp">MCP</a>
+          <a href="#api">REST API</a>
+          <a href="#pay">Payment Links</a>
+          <a href="#faq">FAQ</a>
+          <a class="nav-cta" href="https://xswap.to/developers/">Official docs</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero wrap">
+        <p class="eyebrow">Non-custodial · no account · floating rate</p>
+        <h1>Crypto swap MCP server and REST API for AI agents</h1>
+        <p class="lede">
+          Connect Claude, Cursor, or VS Code to
+          <a href="https://xswap.to/mcp">https://xswap.to/mcp</a>,
+          or call <a href="https://xswap.to/api/v1/">https://xswap.to/api/v1/</a>
+          from your own app. Search 575 currency and network listings, quote a swap,
+          create a one-time deposit address, and follow the order. No sign-in and no API key.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="https://xswap.to/">Swap on xswap.to</a>
+          <a class="button button-secondary" href="https://xswap.to/developers/">Read the developer docs</a>
+        </div>
+        <ul class="stats">
+          <li><strong>575</strong> currency / network listings</li>
+          <li><strong>6</strong> MCP tools</li>
+          <li><strong>15</strong> site languages</li>
+          <li><strong>0</strong> API keys</li>
+        </ul>
+      </section>
+
+      <section class="wrap quote-panel" aria-labelledby="quote-heading">
+        <div>
+          <h2 id="quote-heading">Live floating-rate quote</h2>
+          <p>This page calls the public API in your browser. The amount is an estimate; the final payout can differ a little.</p>
+        </div>
+        <form id="quote-form" class="quote-form">
+          <label>From <input type="text" name="from" value="btc" autocomplete="off" spellcheck="false"></label>
+          <label>To <input type="text" name="to" value="eth" autocomplete="off" spellcheck="false"></label>
+          <label>Amount <input type="text" name="amount" value="0.01" inputmode="decimal" autocomplete="off"></label>
+          <button class="button" type="submit">Get quote</button>
+        </form>
+        <pre id="quote-result" class="code-block" aria-live="polite">Submit the form to fetch GET /api/v1/quote.</pre>
+      </section>
+
+      <section id="mcp" class="wrap section">
+        <h2>MCP server for Claude, Cursor, and VS Code</h2>
+        <p>
+          The hosted server speaks Streamable HTTP at
+          <a href="https://xswap.to/mcp">https://xswap.to/mcp</a>
+          and needs no sign-in. A local stdio build of the same six tools lives in this repository.
+        </p>
+        <div class="snippet">
+          <div class="snippet-bar">
+            <span>Claude Code · hosted MCP</span>
+            <button type="button" class="copy" data-copy="claude mcp add --transport http xswap https://xswap.to/mcp">Copy</button>
+          </div>
+          <pre><code>claude mcp add --transport http xswap https://xswap.to/mcp</code></pre>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Cursor</h3>
+            <p><code>~/.cursor/mcp.json</code></p>
+            <pre><code>{ "mcpServers": { "xswap": { "url": "https://xswap.to/mcp" } } }</code></pre>
+          </article>
+          <article class="card">
+            <h3>VS Code</h3>
+            <p><code>.vscode/mcp.json</code></p>
+            <pre><code>{ "servers": { "xswap": { "type": "http", "url": "https://xswap.to/mcp" } } }</code></pre>
+          </article>
+        </div>
+        <h3>Tools</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tool</th><th>What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>search_currencies</code></td><td>Find coins by symbol, name, or network and return currency ids.</td></tr>
+              <tr><td><code>get_quote</code></td><td>Estimate, minimum, maximum, fees, and warnings for a pair.</td></tr>
+              <tr><td><code>create_swap</code></td><td>Create the order and return the one-time deposit address.</td></tr>
+              <tr><td><code>get_swap_status</code></td><td>Follow an order from waiting through finished, failed, refunded, or expired.</td></tr>
+              <tr><td><code>create_payment_link</code></td><td>Make a pay page and return its public url and private key.</td></tr>
+              <tr><td><code>get_payment_link</code></td><td>Read a link. With the key, list the newest payments.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Try: “Swap 50 USDT on TRON to XRP. My XRP address is r… with tag 12345.”
+          The assistant can set up the order. It cannot send funds.
+        </p>
+      </section>
+
+      <section id="api" class="wrap section">
+        <h2>REST API quickstart</h2>
+        <p>
+          Base URL: <code>https://xswap.to/api/v1/</code>.
+          Official reference: <a href="https://xswap.to/developers/">https://xswap.to/developers/</a>.
+          Machine-readable spec: <a href="https://github.com/sagteam-dev/xswap/blob/main/api/openapi.yaml">api/openapi.yaml</a>.
+        </p>
+        <ol class="steps">
+          <li>Find currency ids: <code>GET /api/v1/currencies?q=usdt tron</code></li>
+          <li>Get a quote and the minimum: <code>GET /api/v1/quote?from=btc&amp;to=usdttrc20&amp;amount=0.01</code></li>
+          <li>Create the swap with the payout address: <code>POST /api/v1/swaps</code></li>
+          <li>The user sends the deposit. Follow it with <code>GET /api/v1/swaps/{id}</code></li>
+        </ol>
+        <div class="snippet">
+          <div class="snippet-bar">
+            <span>cURL quote</span>
+            <button type="button" class="copy" data-copy='curl "https://xswap.to/api/v1/quote?from=btc&amp;to=eth&amp;amount=0.1"'>Copy</button>
+          </div>
+          <pre><code>curl "https://xswap.to/api/v1/quote?from=btc&amp;to=eth&amp;amount=0.1"</code></pre>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Endpoint</th><th>Role</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>GET /currencies</code></td><td>Search listings. Fields include <code>hasExtraId</code>, <code>canSend</code>, <code>canReceive</code>, <code>tokenContract</code>.</td></tr>
+              <tr><td><code>GET /quote</code></td><td>Floating estimate with <code>minAmount</code>, <code>maxAmount</code>, fees, <code>etaMinutes</code>, <code>warnings</code>.</td></tr>
+              <tr><td><code>POST /swaps</code></td><td>HTTP 201 with <code>depositAddress</code>, <code>depositExtraId</code>, <code>trackUrl</code>.</td></tr>
+              <tr><td><code>GET /swaps/{id}</code></td><td>Status, amounts, deposit and payout hashes.</td></tr>
+              <tr><td><code>POST /payment-links</code></td><td>Public <code>url</code>, one-time <code>key</code>, <code>manageUrl</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Rate limits</h3>
+        <p>Limits apply per IP address, IPv6 per /56 block.</p>
+        <ul>
+          <li>Currency list and search, MCP setup: 120 per minute</li>
+          <li>Quotes and status checks: 30 per minute</li>
+          <li>New swaps: 10 per hour</li>
+          <li>New payment links: 3 per hour and 6 per day, plus 5 per day per payout address</li>
+        </ul>
+      </section>
+
+      <section id="features" class="wrap section">
+        <h2>Supported swap features</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Network-specific ids</h3>
+            <p><code>btc</code> is Bitcoin. <code>usdttrc20</code> is USDT on TRON. <code>usdterc20</code> is USDT on Ethereum. Always pass the id of the exact network.</p>
+          </article>
+          <article class="card">
+            <h3>Memos and tags</h3>
+            <p>When <code>hasExtraId</code> is true, as with XRP and Stellar, include the memo or tag. If a deposit needs one, the order returns <code>depositExtraId</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Non-custodial flow</h3>
+            <p>xswap.to holds no balances and never asks for a seed phrase. Each order gets a one-time deposit address from the exchange partner.</p>
+          </article>
+          <article class="card">
+            <h3>Fees already counted</h3>
+            <p><code>depositFee</code> and <code>payoutFee</code> are taken out of <code>estimatedAmount</code>. The sender still pays their own network fee to send the deposit.</p>
+          </article>
+          <article class="card">
+            <h3>Status tracking</h3>
+            <p>Orders move through new, waiting, confirming, exchanging, sending, and finished. verifying pauses a swap for a partner check.</p>
+          </article>
+          <article class="card">
+            <h3>Many ways in</h3>
+            <p>Use the <a href="https://xswap.to/">website</a>, <a href="https://xswap.to/pay/">Payment Links</a>, Telegram bot <a href="https://t.me/xswaptoBot">@xswaptoBot</a>, REST API, MCP server, or <a href="https://xswap.to/llms.txt">/llms.txt</a>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="pay" class="wrap section">
+        <h2>Payment Links</h2>
+        <p>
+          A payment link is a page at <a href="https://xswap.to/pay/">https://xswap.to/pay/</a>
+          where anyone can pay with a coin they hold. Each payment is a floating-rate swap
+          paid out in the currency you chose, so the amount that arrives is close to the asked amount.
+        </p>
+        <div class="snippet">
+          <div class="snippet-bar">
+            <span>Create a payment link</span>
+            <button type="button" class="copy" data-copy='curl -X POST "https://xswap.to/api/v1/payment-links" -H "Content-Type: application/json" -d "{\"currency\":\"usdttrc20\",\"address\":\"TYourTronAddress\",\"amount\":\"49\",\"title\":\"Logo design, invoice 12\"}"'>Copy</button>
+          </div>
+          <pre><code>curl -X POST "https://xswap.to/api/v1/payment-links" \
+  -H "Content-Type: application/json" \
+  -d '{"currency":"usdttrc20","address":"TYourTronAddress","amount":"49","title":"Logo design, invoice 12"}'</code></pre>
+        </div>
+        <p>Share <code>url</code>. Keep <code>key</code> private: it is returned once and is the only way to list payments or switch the link off with <code>X-Link-Key</code>.</p>
+      </section>
+
+      <section id="faq" class="wrap section">
+        <h2>Developer FAQ</h2>
+        <details open>
+          <summary>Do I need an API key to use XSwap?</summary>
+          <p>No. The REST API and the hosted MCP server need no account and no API key. Answers are JSON over HTTPS.</p>
+        </details>
+        <details>
+          <summary>Does the MCP server send funds?</summary>
+          <p>No. <code>create_swap</code> only reserves a one-time deposit address. The user sends coins from their own wallet. xswap.to never asks for private keys or seed phrases.</p>
+        </details>
+        <details>
+          <summary>Why do I need a currency id such as usdttrc20?</summary>
+          <p>Each id is one coin on one network. A plain symbol works when the coin is listed once. For a symbol on several networks, the API answers <code>ambiguous_currency</code> and lists the ids to choose from.</p>
+        </details>
+        <details>
+          <summary>Are swap rates fixed?</summary>
+          <p>No. Rates float. Show the quote as an estimate. In rare cases the exchange partner’s AML check can pause a swap with status <code>verifying</code>.</p>
+        </details>
+        <details>
+          <summary>How do payment links work?</summary>
+          <p>Anyone can pay with a coin they hold. The maker receives the chosen currency at the payout address. Poll a link about once a minute; open payments refresh about every two minutes.</p>
+        </details>
+        <details>
+          <summary>Where is the official documentation?</summary>
+          <p>Use <a href="https://xswap.to/developers/">https://xswap.to/developers/</a> for the live API and MCP reference, and <a href="https://xswap.to/llms.txt">https://xswap.to/llms.txt</a> for a short map written for language models.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <strong>xswap.to</strong>
+          <p>Suite 606, Apricot Tower, Dubai Silicon Oasis, Dubai, UAE</p>
+          <p>Phone: <a href="tel:+447351443506">+44&nbsp;7351&nbsp;443506</a></p>
+          <p>Support: <a href="https://t.me/xswap_to">Telegram @xswap_to</a></p>
+        </div>
+        <div>
+          <a href="https://xswap.to/">Swap crypto</a>
+          <a href="https://xswap.to/developers/">API and MCP docs</a>
+          <a href="https://xswap.to/pay/">Payment Links</a>
+          <a href="https://www.trustpilot.com/review/xswap.to">Trustpilot reviews</a>
+          <a href="https://github.com/sagteam-dev/xswap">GitHub repository</a>
+        </div>
+      </div>
+    </footer>
+    <script src="app.js" defer></script>
+  </body>
+</html>
