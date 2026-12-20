@@ -1,6 +1,6 @@
 ---
 name: xswap-quotes
-description: Look up XSwap currency ids and floating-rate swap quotes only. Use when the user wants a price estimate, minimum amount, or network-specific listing such as usdttrc20, without creating a swap or payment link. Calls https://xswap.to/mcp or https://xswap.to/api/v1/.
+description: Read-only xswap skill for crypto swap and crypto bridge quotes. Supports crypto swap by mcp and swap by mcp through xswap mcp at https://xswap.to/mcp, plus crypto swap by api and swap by api through the xswap api at https://xswap.to/api/v1/. Follows the xswap protocol used by the xswap app. Look up currency ids and floating-rate estimates without creating a swap or payment link.
 license: MIT
 compatibility: Requires network access to https://xswap.to/mcp and https://xswap.to/api/v1/. Read-only. No API key.
 metadata:
@@ -8,9 +8,9 @@ metadata:
   version: "1.0"
 ---
 
-# XSwap quotes and currency lookup
+# XSwap crypto swap and crypto bridge quotes
 
-This skill is read-only. Use it to find currency ids and quote a swap. Do not create swaps, payment links, or any other write.
+This skill is read-only. Use it to find currency ids and quote a crypto swap or cross-chain crypto bridge pair. Prefer crypto swap by mcp when quote tools are connected; otherwise use crypto swap by api. Those quote paths are swap by mcp and swap by api. A bridge-style request such as BTC to SOL is quoted as a swap into the native destination coin. Do not create swaps, payment links, or any other write.
 
 ## Network calls
 

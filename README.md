@@ -1,33 +1,39 @@
-# XSwap Protocol, XSwap API, XSwap App, MCP Server, and Agent Skill
+# Crypto Swap and Crypto Bridge by MCP and API: XSwap Skill, Protocol, and App
 
+[![Crypto swap](https://img.shields.io/badge/crypto%20swap-xswap.to-d6ff4b?labelColor=0c1210)](https://xswap.to/)
+[![Crypto bridge](https://img.shields.io/badge/crypto%20bridge-cross--chain-9be7c4?labelColor=0c1210)](https://xswap.to/guides/crypto-bridge-vs-swap/)
 [![MCP](https://img.shields.io/badge/MCP-xswap.to%2Fmcp-d6ff4b?labelColor=0c1210)](https://xswap.to/mcp)
-[![Skill](https://img.shields.io/badge/skill-npx%20skills%20add-9be7c4?labelColor=0c1210)](#how-to-add-the-xswap-skill--mcp)
+[![Skill](https://img.shields.io/badge/skill-npx%20skills%20add-9be7c4?labelColor=0c1210)](#how-to-add-the-xswap-skill--mcp-for-a-crypto-swap-or-crypto-bridge)
 [![REST API](https://img.shields.io/badge/REST-api%2Fv1-9be7c4?labelColor=0c1210)](https://xswap.to/api/v1/)
 [![Docs](https://img.shields.io/badge/docs-developers-ffffff?labelColor=0c1210)](https://xswap.to/developers/)
 [![Pages](https://img.shields.io/badge/GitHub%20Pages-live%20site-d6ff4b?labelColor=0c1210)](https://sagteam-dev.github.io/xswap/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Developer kit for [xswap.to](https://xswap.to/): a non-custodial, no-account, floating-rate crypto swap aggregator with **575 currency/network listings**. Add the Agent Skill, connect the hosted MCP server, or call the public REST API.
+Developer kit for a non-custodial, no-account, no-KYC **crypto swap** and cross-chain **crypto bridge** across **575+** currency and network listings. Start a **crypto swap by mcp** (also called **swap by mcp**) through **xswap mcp** at [https://xswap.to/mcp](https://xswap.to/mcp), or a **crypto swap by api** (also called **swap by api**) through the **xswap api** at [https://xswap.to/api/v1/](https://xswap.to/api/v1/). Add the **xswap skill** so an agent knows which path to use.
 
-The **xswap protocol** is the quote-to-payout flow every order follows: floating-rate quote, one-time deposit address, user deposit, exchange, payout. The **xswap api** is the public JSON API at [https://xswap.to/api/v1/](https://xswap.to/api/v1/). The **xswap app** is the swap experience on the [website](https://xswap.to/) and in Telegram [@xswaptoBot](https://t.me/xswaptoBot). The same protocol runs in the app, the API, and the MCP server.
+A crypto swap on xswap.to exchanges one coin for another at a floating rate. A cross-chain pair such as BTC to SOL is what many people search as a crypto bridge or cross-chain crypto bridge: you send one native coin and receive the other coin on its own network. xswap.to does not mint wrapped tokens. See [crypto bridge vs swap](https://xswap.to/guides/crypto-bridge-vs-swap/).
 
+The **xswap skill** is the Agent Skill in [`skills/xswap/SKILL.md`](skills/xswap/SKILL.md). **xswap mcp** is the hosted MCP server. The **xswap protocol** is the quote-to-payout flow every order follows: floating-rate quote, one-time deposit address, user deposit, exchange, payout. The **xswap api** is the public JSON API. The **xswap app** is the swap experience on the [website](https://xswap.to/) and in Telegram [@xswaptoBot](https://t.me/xswaptoBot). The same protocol runs in the app, the API, the skill, and mcp.
+
+- xswap skill: [`skills/xswap/SKILL.md`](skills/xswap/SKILL.md)
+- xswap mcp: [https://xswap.to/mcp](https://xswap.to/mcp)
 - xswap app: [https://xswap.to/](https://xswap.to/)
 - xswap protocol: [https://xswap.to/xswap-protocol/](https://xswap.to/xswap-protocol/)
-- xswap api and MCP docs: [https://xswap.to/developers/](https://xswap.to/developers/)
+- xswap api docs: [https://xswap.to/developers/](https://xswap.to/developers/)
 - GitHub Pages overview: [https://sagteam-dev.github.io/xswap/](https://sagteam-dev.github.io/xswap/)
 - Language-model map: [https://xswap.to/llms.txt](https://xswap.to/llms.txt)
 
 No API key is required. xswap.to never asks for private keys or seed phrases. Creating a swap only reserves a one-time deposit address; the user sends coins from their own wallet.
 
-## How to Add the XSwap Skill & MCP
+## How to Add the XSwap Skill & MCP for a crypto swap or crypto bridge
 
-Pick one path. Each takes under 30 seconds.
+Pick one path. Each takes under 30 seconds. Install the xswap skill, start a crypto swap by mcp, or start a crypto swap by api.
 
 | Goal | Copy this |
 | --- | --- |
-| **Add the Agent Skill** | `npx skills add sagteam-dev/xswap` |
-| **Connect the hosted MCP server** | `claude mcp add --transport http xswap https://xswap.to/mcp` |
-| **Call the xswap api** | `curl "https://xswap.to/api/v1/quote?from=btc&to=eth&amount=0.1"` |
+| **Add the xswap skill** | `npx skills add sagteam-dev/xswap` |
+| **Crypto swap by mcp** / swap by mcp | `claude mcp add --transport http xswap https://xswap.to/mcp` |
+| **Crypto swap by api** / swap by api | `curl "https://xswap.to/api/v1/quote?from=btc&to=eth&amount=0.1"` |
 
 Then ask: “Search XSwap for USDT on TRON and quote 0.01 BTC to ETH.”
 
@@ -38,7 +44,7 @@ This repository ships two skills:
 | `xswap` | [`skills/xswap/SKILL.md`](skills/xswap/SKILL.md) | Search, quote, create swaps, track orders, payment links |
 | `xswap-quotes` | [`plugin/skills/xswap-quotes/SKILL.md`](plugin/skills/xswap-quotes/SKILL.md) | Read-only currency lookup and quotes |
 
-### 1. Agent Skills
+### 1. XSwap skill
 
 #### skills.sh / Universal CLI
 
@@ -167,9 +173,9 @@ Raw skill file: [https://raw.githubusercontent.com/sagteam-dev/xswap/main/skills
 
 If MCP tools are missing, the skill tells the agent to call `https://xswap.to/api/v1/` directly.
 
-### 2. MCP server
+### 2. Crypto swap by mcp
 
-Hosted Streamable HTTP, no sign-in: **https://xswap.to/mcp**
+**Swap by mcp** uses **xswap mcp**, the hosted Streamable HTTP server, no sign-in: **https://xswap.to/mcp**
 
 Tools: `search_currencies`, `get_quote`, `create_swap`, `get_swap_status`, `create_payment_link`, `get_payment_link`.
 
@@ -271,9 +277,9 @@ stdio-to-HTTP bridges (forward local MCP to `https://xswap.to/mcp`):
 
 See [`mcp/README.md`](mcp/README.md).
 
-### 3. XSwap API, OpenAPI, Payment Links, Telegram
+### 3. Crypto swap by api, OpenAPI, Payment Links, Telegram
 
-The **xswap api** is the public REST API. Base URL: `https://xswap.to/api/v1/`
+**Swap by api** uses the **xswap api**, the public REST API for this crypto swap and crypto bridge. Base URL: `https://xswap.to/api/v1/`
 
 ```bash
 curl "https://xswap.to/api/v1/quote?from=btc&to=eth&amount=0.1"
@@ -337,8 +343,26 @@ This repository includes the files MCP directories, agent skill catalogs, and pa
 
 ## FAQ
 
+**What is a crypto swap by mcp?**  
+Connect an assistant to `https://xswap.to/mcp` and quote or create the swap with MCP tools. That path is swap by mcp.
+
+**What is a crypto swap by api?**  
+Call `https://xswap.to/api/v1/` over HTTPS. That path is swap by api. No API key.
+
+**What is the crypto swap?**  
+A floating-rate exchange of one listed coin for another. No account and no API key. The user sends coins from their own wallet to a one-time deposit address.
+
+**What is the crypto bridge?**  
+People often search “crypto bridge” or “cross-chain crypto bridge” when they want coins on another network. On xswap.to that path is a cross-chain swap: send the source coin, receive the destination coin natively. It does not lock and mint a wrapped token. Guide: [https://xswap.to/guides/crypto-bridge-vs-swap/](https://xswap.to/guides/crypto-bridge-vs-swap/).
+
+**What is the xswap skill?**  
+The Agent Skill that teaches an assistant how to search listings, quote, create swaps, and manage payment links. Install it with `npx skills add sagteam-dev/xswap`.
+
+**What is xswap mcp?**  
+The hosted MCP server at `https://xswap.to/mcp`. It exposes six tools and needs no sign-in.
+
 **What is the xswap protocol?**  
-It is the set of rules every swap follows, from quote to payout, whether the order starts in the xswap app, the Telegram bot, the xswap api, or the MCP server. Details: [https://xswap.to/xswap-protocol/](https://xswap.to/xswap-protocol/).
+It is the set of rules every swap follows, from quote to payout, whether the order starts in the xswap app, the Telegram bot, the xswap api, the xswap skill, or xswap mcp. Details: [https://xswap.to/xswap-protocol/](https://xswap.to/xswap-protocol/).
 
 **What is the xswap api?**  
 The public REST API at `https://xswap.to/api/v1/`. No account and no API key. The OpenAPI spec is [`api/openapi.yaml`](api/openapi.yaml).

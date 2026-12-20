@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sagteam-dev/xswap",
-  "title": "XSwap",
-  "description": "No-account crypto swap MCP server for quotes, orders, and payment links.",
+  "title": "Crypto swap and crypto bridge by mcp",
+  "description": "Crypto swap by mcp and crypto swap by api. Swap by mcp and swap by api. Crypto bridge.",
   "version": "1.0.0",
   "websiteUrl": "https://xswap.to/developers/",
   "repository": {
