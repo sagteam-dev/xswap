@@ -63,12 +63,9 @@ a:hover { color: var(--accent); }
 .brand-mark {
   width: 2rem;
   height: 2rem;
-  display: grid;
-  place-items: center;
-  border-radius: 0.6rem;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: 0.85rem;
+  display: block;
+  border-radius: 0.45rem;
+  object-fit: cover;
 }
 nav { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
 nav a { color: var(--muted); text-decoration: none; }
@@ -81,6 +78,37 @@ nav a { color: var(--muted); text-decoration: none; }
 }
 
 .hero { padding: 1.4rem 0 0.5rem; }
+.hero-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.1rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.shot-grid figure {
+  margin: 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.shot-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shot-grid figcaption {
+  padding: 0.75rem 1rem 0.95rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
 section[id], .quote-panel { scroll-margin-top: 5.5rem; }
 .eyebrow {
   color: var(--accent);
@@ -241,7 +269,7 @@ summary { cursor: pointer; font-weight: 700; }
 .footer-grid a { display: block; margin: 0.3rem 0; }
 
 @media (max-width: 800px) {
-  .stats, .grid-2, .grid-3, .footer-grid { grid-template-columns: 1fr; }
+  .stats, .grid-2, .grid-3, .footer-grid, .shot-grid { grid-template-columns: 1fr; }
   .site-header { position: static; }
   .header-row {
     flex-direction: row;
