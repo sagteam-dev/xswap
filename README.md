@@ -15,7 +15,7 @@
 [![Pages](https://img.shields.io/badge/GitHub%20Pages-live%20site-d6ff4b?labelColor=0c1210)](https://sagteam-dev.github.io/xswap/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Developer kit for a non-custodial, no-account, no-KYC **crypto swap** and cross-chain **crypto bridge** across **575+** currency and network listings. Start a **crypto swap by mcp** (also called **swap by mcp**) through **xswap mcp** at [https://xswap.to/mcp](https://xswap.to/mcp), or a **crypto swap by api** (also called **swap by api**) through the **xswap api** at [https://xswap.to/api/v1/](https://xswap.to/api/v1/). Add the **xswap skill** so an agent knows which path to use.
+Developer kit for a non-custodial, no-account, no-KYC **crypto swap** and cross-chain **crypto bridge** across **570+** currency and network listings (571 live listings across 52 networks). Start a **crypto swap by mcp** (also called **swap by mcp**) through **xswap mcp** at [https://xswap.to/mcp](https://xswap.to/mcp), or a **crypto swap by api** (also called **swap by api**) through the **xswap api** at [https://xswap.to/api/v1/](https://xswap.to/api/v1/). Add the **xswap skill** so an agent knows which path to use.
 
 A crypto swap on xswap.to exchanges one coin for another at a floating rate. A cross-chain pair such as BTC to SOL is what many people search as a crypto bridge or cross-chain crypto bridge: you send one native coin and receive the other coin on its own network. xswap.to does not mint wrapped tokens. See [crypto bridge vs swap](https://xswap.to/guides/crypto-bridge-vs-swap/).
 
@@ -26,6 +26,7 @@ The **xswap skill** is the Agent Skill in [`skills/xswap/SKILL.md`](skills/xswap
 - xswap app: [https://xswap.to/](https://xswap.to/)
 - xswap protocol: [https://xswap.to/xswap-protocol/](https://xswap.to/xswap-protocol/)
 - xswap api docs: [https://xswap.to/developers/](https://xswap.to/developers/)
+- Live OpenAPI 3.1 spec: [https://xswap.to/api/v1/openapi.json](https://xswap.to/api/v1/openapi.json)
 - GitHub Pages overview: [https://sagteam-dev.github.io/xswap/](https://sagteam-dev.github.io/xswap/)
 - Language-model map: [https://xswap.to/llms.txt](https://xswap.to/llms.txt)
 
@@ -191,7 +192,9 @@ If MCP tools are missing, the skill tells the agent to call `https://xswap.to/ap
 
 ### 2. Crypto swap by mcp
 
-**Swap by mcp** uses **xswap mcp**, the hosted Streamable HTTP server, no sign-in: **https://xswap.to/mcp**
+**Swap by mcp** uses **xswap mcp**, the hosted stateless Streamable HTTP server (v1.1.0), no sign-in: **https://xswap.to/mcp**
+
+Supports MCP protocol **`2026-07-28`** (`server/discover`, no `initialize` handshake) as well as `2025-11-25`, `2025-06-18`, `2025-03-26`, and `2024-11-05`. Tools return both `text` and `structuredContent`.
 
 Tools: `search_currencies`, `get_quote`, `create_swap`, `get_swap_status`, `create_payment_link`, `get_payment_link`.
 
@@ -258,6 +261,27 @@ Open Cascade’s MCP config (`mcp_config.json`). Current default on macOS and Li
 
 Save, then refresh the MCP panel.
 
+#### Codex CLI
+
+`~/.codex/config.toml`:
+
+```toml
+[mcp_servers.xswap]
+url = "https://xswap.to/mcp"
+```
+
+#### Gemini CLI
+
+`~/.gemini/settings.json`:
+
+```json
+{ "mcpServers": { "xswap": { "httpUrl": "https://xswap.to/mcp" } } }
+```
+
+#### ChatGPT
+
+Turn on developer mode, then add a custom connector with URL `https://xswap.to/mcp` and no authentication.
+
 #### Cline
 
 ```bash
@@ -304,6 +328,7 @@ curl "https://xswap.to/api/v1/currencies?q=usdt%20tron&limit=5"
 
 | Method | Path | Purpose |
 | --- | --- | --- |
+| `GET` | `/openapi.json` | Live OpenAPI 3.1 JSON spec |
 | `GET` | `/currencies?q=&limit=` | Search network-specific currency ids |
 | `GET` | `/quote?from=&to=&amount=` | Floating-rate estimate |
 | `POST` | `/swaps` | Create a swap (`depositAddress`, `trackUrl`) |
@@ -312,7 +337,7 @@ curl "https://xswap.to/api/v1/currencies?q=usdt%20tron&limit=5"
 | `GET` | `/payment-links/{id}` | Public link, or payments with `X-Link-Key` |
 | `POST` | `/payment-links/{id}/off` `/on` | Switch a link off or on |
 
-**OpenAPI 3.1:** [`api/openapi.yaml`](api/openapi.yaml)
+**OpenAPI 3.1:** [https://xswap.to/api/v1/openapi.json](https://xswap.to/api/v1/openapi.json) (live JSON) · [`api/openapi.yaml`](api/openapi.yaml) (repo YAML)
 
 Examples:
 
@@ -345,7 +370,7 @@ curl -X POST "https://xswap.to/api/v1/payment-links" \
 
 This repository includes the files MCP directories, agent skill catalogs, and package registries look for:
 
-- Official MCP Registry: [`server.json`](server.json) (`io.github.sagteam-dev/xswap`, remote `https://xswap.to/mcp`)
+- Official MCP Registry: [`server.json`](server.json) (`io.github.sagteam-dev/xswap` and `to.xswap/swap`, remote `https://xswap.to/mcp`)
 - Client configs: [`.mcp.json`](.mcp.json), [`mcp.json`](mcp.json)
 - Glama: [`glama.json`](glama.json)
 - Agent skill: [`skills/xswap/SKILL.md`](skills/xswap/SKILL.md)
@@ -375,13 +400,13 @@ People often search “crypto bridge” or “cross-chain crypto bridge” when 
 The Agent Skill that teaches an assistant how to search listings, quote, create swaps, and manage payment links. Install it with `npx skills add sagteam-dev/xswap`.
 
 **What is xswap mcp?**  
-The hosted MCP server at `https://xswap.to/mcp`. It exposes six tools and needs no sign-in.
+The hosted stateless Streamable HTTP MCP server (v1.1.0) at `https://xswap.to/mcp`. It exposes six tools, supports protocol `2026-07-28` (`server/discover`) through `2024-11-05`, returns `structuredContent`, and needs no sign-in.
 
 **What is the xswap protocol?**  
 It is the set of rules every swap follows, from quote to payout, whether the order starts in the xswap app, the Telegram bot, the xswap api, the xswap skill, or xswap mcp. Details: [https://xswap.to/xswap-protocol/](https://xswap.to/xswap-protocol/).
 
 **What is the xswap api?**  
-The public REST API at `https://xswap.to/api/v1/`. No account and no API key. The OpenAPI spec is [`api/openapi.yaml`](api/openapi.yaml).
+The public REST API at `https://xswap.to/api/v1/` (v1.1.0). No account and no API key. Live OpenAPI 3.1 JSON is at [https://xswap.to/api/v1/openapi.json](https://xswap.to/api/v1/openapi.json) and mirrored in [`api/openapi.yaml`](api/openapi.yaml).
 
 **What is the xswap app?**  
 The no-account swap experience on [https://xswap.to/](https://xswap.to/) and in [@xswaptoBot](https://t.me/xswaptoBot). Payment Links live at [https://xswap.to/pay/](https://xswap.to/pay/).

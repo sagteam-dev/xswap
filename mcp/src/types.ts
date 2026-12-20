@@ -1,6 +1,6 @@
 export const API_BASE_URL = "https://xswap.to/api/v1";
 export const MCP_REMOTE_URL = "https://xswap.to/mcp";
-export const USER_AGENT = "xswap-mcp-server/1.0.0 (+https://github.com/sagteam-dev/xswap)";
+export const USER_AGENT = "xswap-mcp-server/1.1.0 (+https://github.com/sagteam-dev/xswap)";
 
 export const PAYMENT_LANGUAGES = [
   "en",

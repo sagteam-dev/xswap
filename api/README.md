@@ -6,13 +6,14 @@ No account and no API key are required. Full product docs: [https://xswap.to/dev
 
 ## Spec
 
-[`openapi.yaml`](openapi.yaml) is an OpenAPI 3.1 description of every v1 endpoint, parameter, response schema, error code, and rate limit.
+Live OpenAPI 3.1 JSON: [`https://xswap.to/api/v1/openapi.json`](https://xswap.to/api/v1/openapi.json) (v1.1.0). Local YAML mirror: [`openapi.yaml`](openapi.yaml) — describes every v1 endpoint, parameter, response schema, error code, and rate limit.
 
 ## Endpoints
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| `GET` | `/api/v1/` | API discovery |
+| `GET` | `/api/v1/` | API discovery (includes OpenAPI URL) |
+| `GET` | `/api/v1/openapi.json` | Live OpenAPI 3.1 JSON document |
 | `GET` | `/api/v1/currencies` | List or search network-specific currency ids |
 | `GET` | `/api/v1/quote` | Floating-rate estimate |
 | `POST` | `/api/v1/swaps` | Create a swap and get a one-time deposit address |

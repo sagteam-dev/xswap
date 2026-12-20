@@ -10,7 +10,7 @@
       "name": "xswap",
       "source": "./",
       "description": "Hosted XSwap MCP server and skill for crypto swaps and payment links.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "finance",
       "author": {
         "name": "xswap.to",

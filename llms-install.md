@@ -3,9 +3,10 @@
 XSwap is a **hosted** MCP server. There is nothing to clone, build, or install for normal use, and no account or API key is required.
 
 - **Endpoint:** `https://xswap.to/mcp`
-- **Transport:** Streamable HTTP
+- **Transport:** Stateless Streamable HTTP (v1.1.0; supports MCP `2026-07-28` `server/discover` and `2025-11-25`..`2024-11-05`)
 - **Authentication:** none
 - **Docs:** https://xswap.to/developers/
+- **OpenAPI 3.1:** https://xswap.to/api/v1/openapi.json
 
 The server exposes six tools: `search_currencies`, `get_quote`, `create_swap`, `get_swap_status`, `create_payment_link`, and `get_payment_link`. It can set up a swap, but it cannot send funds. The user always deposits from their own wallet.
 
@@ -49,6 +50,27 @@ Cursor (`mcp.json` or `.cursor/mcp.json`):
 ```json
 { "mcpServers": { "xswap": { "url": "https://xswap.to/mcp" } } }
 ```
+
+Codex CLI (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.xswap]
+url = "https://xswap.to/mcp"
+```
+
+Gemini CLI (`~/.gemini/settings.json`):
+
+```json
+{ "mcpServers": { "xswap": { "httpUrl": "https://xswap.to/mcp" } } }
+```
+
+Windsurf (`mcp_config.json`):
+
+```json
+{ "mcpServers": { "xswap": { "serverUrl": "https://xswap.to/mcp" } } }
+```
+
+ChatGPT: enable developer mode and add a custom connector for `https://xswap.to/mcp` with no authentication.
 
 ## Check it works
 

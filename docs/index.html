@@ -379,7 +379,7 @@
 
         <p class="note">Then ask: “Search XSwap for USDT on TRON and quote 0.01 BTC to ETH.”</p>
         <ul class="stats">
-          <li><strong>575</strong> currency / network listings</li>
+          <li><strong>571</strong> currency listings across <strong>52</strong> networks</li>
           <li><strong>6</strong> MCP tools</li>
           <li><strong>15</strong> site languages</li>
           <li><strong>0</strong> API keys</li>
@@ -489,9 +489,9 @@ claude plugin install xswap@xswap</code></pre>
       <section id="mcp" class="wrap section">
         <h2>Crypto swap by mcp configs for every client</h2>
         <p>
-          The hosted server speaks Streamable HTTP at
+          The hosted stateless Streamable HTTP server (v1.1.0) runs at
           <a href="https://xswap.to/mcp">https://xswap.to/mcp</a>
-          and needs no sign-in. A local stdio build of the same six tools lives in the repository under <code>mcp/</code> and <code>packages/</code>.
+          with no sign-in. It supports MCP protocol <code>2026-07-28</code> (<code>server/discover</code>, no <code>initialize</code>) as well as <code>2025-11-25</code> through <code>2024-11-05</code>, and returns both <code>text</code> and <code>structuredContent</code>. A local stdio build of the same six tools lives under <code>mcp/</code> and <code>packages/</code>.
         </p>
         <div class="snippet">
           <div class="snippet-bar">
@@ -579,6 +579,18 @@ claude plugin install xswap@xswap</code></pre>
             </div>
           </article>
           <article class="card">
+            <h3>Codex CLI &amp; ChatGPT</h3>
+            <p><code>~/.codex/config.toml</code> (or ChatGPT developer mode connector at <code>https://xswap.to/mcp</code>, no auth)</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>Codex CLI remote MCP</span>
+                <button type="button" class="copy">Copy</button>
+              </div>
+              <pre><code>[mcp_servers.xswap]
+url = "https://xswap.to/mcp"</code></pre>
+            </div>
+          </article>
+          <article class="card">
             <h3>Local stdio MCP</h3>
             <p>Build once, then point the client at the binary. Ready-made files are in <code>mcp/configs/</code>.</p>
             <div class="snippet">
@@ -621,7 +633,7 @@ node dist/index.js</code></pre>
         <p>
           Base URL: <code>https://xswap.to/api/v1/</code>.
           Official reference: <a href="https://xswap.to/developers/">https://xswap.to/developers/</a>.
-          Machine-readable spec: <a href="https://github.com/sagteam-dev/xswap/blob/main/api/openapi.yaml">api/openapi.yaml</a>.
+          Live OpenAPI 3.1 JSON: <a href="https://xswap.to/api/v1/openapi.json">https://xswap.to/api/v1/openapi.json</a> · Repo YAML: <a href="https://github.com/sagteam-dev/xswap/blob/main/api/openapi.yaml">api/openapi.yaml</a>.
         </p>
         <ol class="steps">
           <li>Find currency ids: <code>GET /api/v1/currencies?q=usdt tron</code></li>
@@ -754,7 +766,7 @@ node dist/index.js</code></pre>
         </details>
         <details>
           <summary>What is the xswap api?</summary>
-          <p>The xswap api is the public REST API at <a href="https://xswap.to/api/v1/">https://xswap.to/api/v1/</a>. No account and no API key. The OpenAPI 3.1 spec is <a href="https://github.com/sagteam-dev/xswap/blob/main/api/openapi.yaml">api/openapi.yaml</a>.</p>
+          <p>The xswap api is the public REST API at <a href="https://xswap.to/api/v1/">https://xswap.to/api/v1/</a>. No account and no API key. The live OpenAPI 3.1 JSON spec is at <a href="https://xswap.to/api/v1/openapi.json">https://xswap.to/api/v1/openapi.json</a> (mirrored in <a href="https://github.com/sagteam-dev/xswap/blob/main/api/openapi.yaml">api/openapi.yaml</a>).</p>
         </details>
         <details>
           <summary>What is the xswap app?</summary>

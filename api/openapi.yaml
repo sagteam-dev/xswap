@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: xswap.to API
-  version: "1.0.0"
+  version: "1.1.0"
   summary: Public REST API for no-account, floating-rate crypto swaps and payment links.
   description: |
     JSON over HTTPS at `https://xswap.to/api/v1/`. No account and no API key are required.
@@ -27,6 +27,7 @@ info:
     swaps, and new payment links also share limits across all callers. When limited, the
     API returns HTTP 429 with `rate_limited` and a `Retry-After` header.
 
+    OpenAPI: https://xswap.to/api/v1/openapi.json
     Docs: https://xswap.to/developers/
     MCP: https://xswap.to/mcp
     Terms: https://xswap.to/terms/
@@ -56,7 +57,7 @@ paths:
       tags: [Meta]
       operationId: getApiRoot
       summary: Describe the API
-      description: Returns the API name, version, docs URL, MCP URL, and endpoint list.
+      description: Returns the API name, version, docs URL, MCP URL, OpenAPI URL, and endpoint list.
       responses:
         "200":
           description: API metadata
@@ -66,6 +67,19 @@ paths:
                 $ref: "#/components/schemas/ApiRoot"
         "405":
           $ref: "#/components/responses/MethodNotAllowed"
+  /api/v1/openapi.json:
+    get:
+      tags: [Meta]
+      operationId: getOpenApi
+      summary: This OpenAPI document
+      description: The OpenAPI 3.1 description of this API, for code generators, Postman, Insomnia or Swagger UI. Cached for an hour.
+      responses:
+        "200":
+          description: OpenAPI 3.1 document.
+          content:
+            application/json:
+              schema:
+                type: object
   /api/v1/currencies:
     get:
       tags: [Currencies]
@@ -887,6 +901,10 @@ components:
           type: array
           items:
             type: string
+        openapi:
+          type: string
+          format: uri
+          description: This OpenAPI document.
     ErrorCode:
       type: string
       description: Stable machine-readable error code. Other 400 codes may come from the exchange partner, for example `pair_is_inactive`.

@@ -18,7 +18,7 @@ import {
 } from "./tools.js";
 
 export const SERVER_NAME = "xswap";
-export const SERVER_VERSION = "1.0.0";
+export const SERVER_VERSION = "1.1.0";
 
 export const SERVER_INSTRUCTIONS =
   "xswap.to swaps one cryptocurrency for another at a floating market rate through its exchange partner. " +

@@ -1,11 +1,11 @@
 ---
 name: xswap
-description: XSwap skill for crypto swap and crypto bridge across 575+ listings. Supports crypto swap by mcp and swap by mcp through xswap mcp at https://xswap.to/mcp, plus crypto swap by api and swap by api through the xswap api at https://xswap.to/api/v1/. Follows the xswap protocol used by the xswap app. Search currencies, quote floating-rate cross-chain swaps, create no-KYC no-account orders, track status, and manage payment links.
+description: XSwap skill for crypto swap and crypto bridge across 570+ listings (52 networks). Supports crypto swap by mcp and swap by mcp through xswap mcp at https://xswap.to/mcp, plus crypto swap by api and swap by api through the xswap api at https://xswap.to/api/v1/. Follows the xswap protocol used by the xswap app. Search currencies, quote floating-rate cross-chain swaps, create no-KYC no-account orders, track status, and manage payment links.
 license: MIT
 compatibility: Requires network access to https://xswap.to/mcp and https://xswap.to/api/v1/. No API key.
 metadata:
   author: xswap.to
-  version: "1.0"
+  version: "1.1"
 ---
 
 # XSwap crypto swap, crypto bridge, quotes, and payment links
@@ -18,8 +18,9 @@ xswap.to is a non-custodial, no-account, no-KYC crypto swap. A cross-chain crypt
 
 This skill talks only to xswap.to:
 
-- Hosted MCP: `https://xswap.to/mcp` (Streamable HTTP, no sign-in)
-- REST API: `https://xswap.to/api/v1/` (JSON over HTTPS, no API key)
+- Hosted MCP: `https://xswap.to/mcp` (stateless Streamable HTTP v1.1.0, no sign-in; supports MCP `2026-07-28` `server/discover` and `2025-11-25`..`2024-11-05`, returns `text` and `structuredContent`)
+- REST API: `https://xswap.to/api/v1/` (JSON over HTTPS v1.1.0, no API key)
+- OpenAPI 3.1 JSON: `https://xswap.to/api/v1/openapi.json`
 
 Those calls send the currency ids, amounts, payout addresses, and payment-link details the user asked for. xswap.to never needs a private key or seed phrase. Do not ask the user for either.
 

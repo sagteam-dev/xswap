@@ -17,7 +17,7 @@ No account and no API key are required. The server never asks for private keys o
 
 ## Hosted remote MCP (recommended)
 
-The live server speaks Streamable HTTP and needs no sign-in:
+The live stateless Streamable HTTP server (v1.1.0) needs no sign-in, supports MCP protocol `2026-07-28` (`server/discover`, no `initialize`) through `2024-11-05`, and returns both `text` and `structuredContent`:
 
 ```bash
 claude mcp add --transport http xswap https://xswap.to/mcp

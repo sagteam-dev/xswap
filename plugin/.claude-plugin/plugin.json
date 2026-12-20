@@ -1,7 +1,7 @@
 {
   "name": "xswap-quotes",
   "displayName": "XSwap Quotes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Read-only XSwap currency search and floating-rate swap quotes. Does not create orders or payment links.",
   "author": {
     "name": "xswap.to",
