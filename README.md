@@ -15,7 +15,7 @@
 [![Pages](https://img.shields.io/badge/GitHub%20Pages-live%20site-d6ff4b?labelColor=0c1210)](https://sagteam-dev.github.io/xswap/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Developer kit for a non-custodial, no-account, no-KYC **crypto swap** and cross-chain **crypto bridge** across **570+** currency and network listings (571 live listings across 52 networks). Start a **crypto swap by mcp** (also called **swap by mcp**) through **xswap mcp** at [https://xswap.to/mcp](https://xswap.to/mcp), or a **crypto swap by api** (also called **swap by api**) through the **xswap api** at [https://xswap.to/api/v1/](https://xswap.to/api/v1/). Add the **xswap skill** so an agent knows which path to use.
+Developer kit for a no-account **crypto swap** and cross-chain **crypto bridge** across the coins and networks xswap.to lists. Start a **crypto swap by mcp** (also called **swap by mcp**) through **xswap mcp** at [https://xswap.to/mcp](https://xswap.to/mcp), or a **crypto swap by api** (also called **swap by api**) through the **xswap api** at [https://xswap.to/api/v1/](https://xswap.to/api/v1/). Add the **xswap skill** so an agent knows which path to use.
 
 A crypto swap on xswap.to exchanges one coin for another at a floating rate. A cross-chain pair such as BTC to SOL is what many people search as a crypto bridge or cross-chain crypto bridge: you send one native coin and receive the other coin on its own network. xswap.to does not mint wrapped tokens. See [crypto bridge vs swap](https://xswap.to/guides/crypto-bridge-vs-swap/).
 
@@ -60,6 +60,8 @@ This repository ships two skills:
 | --- | --- | --- |
 | `xswap` | [`skills/xswap/SKILL.md`](skills/xswap/SKILL.md) | Search, quote, create swaps, track orders, payment links |
 | `xswap-quotes` | [`plugin/skills/xswap-quotes/SKILL.md`](plugin/skills/xswap-quotes/SKILL.md) | Read-only currency lookup and quotes |
+
+The hosted MCP server also serves both skills through the MCP Skills extension (`io.modelcontextprotocol/skills`). Clients that support it read `skill://xswap/SKILL.md` and `skill://xswap-quotes/SKILL.md` straight from `https://xswap.to/mcp` with `skills/list` and `resources/read`, with no install. See [Agent Skills from the MCP server](https://xswap.to/developers/#mcp-skills).
 
 ### 1. XSwap skill
 

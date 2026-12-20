@@ -94,7 +94,7 @@ paths:
         - $ref: "#/components/parameters/CurrencyLimit"
       responses:
         "200":
-          description: Matching listings. The live catalog currently has 575 currency/network listings.
+          description: Matching listings.
           headers:
             Cache-Control:
               schema:
