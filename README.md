@@ -413,12 +413,6 @@ The public REST API at `https://xswap.to/api/v1/` (v1.1.0). No account and no AP
 **What is the xswap app?**  
 The no-account swap experience on [https://xswap.to/](https://xswap.to/) and in [@xswaptoBot](https://t.me/xswaptoBot). Payment Links live at [https://xswap.to/pay/](https://xswap.to/pay/).
 
-## GitHub Pages
-
-The static SEO site lives in [`docs/`](docs/). [`.github/workflows/pages.yml`](.github/workflows/pages.yml) deploys it on push to `main`.
-
-If the site is not live yet, open **Settings → Pages**, set **Source** to **GitHub Actions**, then re-run the Pages workflow.
-
 ## License
 
 [MIT](LICENSE)
