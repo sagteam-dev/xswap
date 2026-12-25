@@ -15,6 +15,8 @@
 [![Pages](https://img.shields.io/badge/GitHub%20Pages-live%20site-d6ff4b?labelColor=0c1210)](https://sagteam-dev.github.io/xswap/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sagteam-dev-xswap-53cbde8a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sagteam-dev-xswap-53cbde8a)
+
 Developer kit for a no-account **crypto swap** and cross-chain **crypto bridge** across the coins and networks xswap.to lists. Start a **crypto swap by mcp** (also called **swap by mcp**) through **xswap mcp** at [https://xswap.to/mcp](https://xswap.to/mcp), or a **crypto swap by api** (also called **swap by api**) through the **xswap api** at [https://xswap.to/api/v1/](https://xswap.to/api/v1/). Add the **xswap skill** so an agent knows which path to use.
 
 A crypto swap on xswap.to exchanges one coin for another at a floating rate. A cross-chain pair such as BTC to SOL is what many people search as a crypto bridge or cross-chain crypto bridge: you send one native coin and receive the other coin on its own network. xswap.to does not mint wrapped tokens. See [crypto bridge vs swap](https://xswap.to/guides/crypto-bridge-vs-swap/).
